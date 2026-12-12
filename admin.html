@@ -180,11 +180,16 @@ const IC={
 let D,view='shorts',pending=[],saved=[],q='';
 const CATS=[['shorts','Shorts'],['documentaries','Documentaries'],['ads','Ads / Corporate / Events'],['news','Actualités (accueil)']];
 const KEY='pf-draft-v1',RKEY='pf-unsaved-v1';
-const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){toast('Mémoire du navigateur pleine, allégez les images');return false}};
-const setCnt=()=>{$('#scnt').textContent=pending.length;$('#sav').disabled=!pending.length;$('#cnt').textContent=saved.length;$('#pub').disabled=!saved.length||pending.length>0;
- $('#pub').title=pending.length?'Sauvegardez d\'abord vos modifications':saved.length?'':'Rien à publier'};
+// drafts live in IndexedDB (hundreds of MB) rather than localStorage (about 5 MB)
+const IDB=(()=>{let p;const db=()=>p||(p=new Promise((res,rej)=>{const r=indexedDB.open('pf-admin',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
+ const tx=(mode,fn)=>db().then(d=>new Promise((res,rej)=>{const t=d.transaction('kv',mode),st=t.objectStore('kv'),q=fn(st);t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)}));
+ return{get:k=>tx('readonly',st=>st.get(k)),set:(k,v)=>tx('readwrite',st=>{st.put(v,k)}),del:k=>tx('readwrite',st=>{st.delete(k)})}})();
+const put=async(k,v)=>{try{await IDB.set(k,JSON.parse(JSON.stringify(v)));return true}catch(e){toast('Sauvegarde impossible dans ce navigateur : utilisez Publier');return false}};
+const del=k=>{IDB.del(k).catch(()=>{});try{localStorage.removeItem(k)}catch(e){}};
+const setCnt=()=>{$('#scnt').textContent=pending.length;$('#sav').disabled=!pending.length;$('#cnt').textContent=saved.length+pending.length;$('#pub').disabled=!(saved.length+pending.length);
+ $('#pub').title=(saved.length+pending.length)?'':'Rien à publier'};
 const log=msg=>{pending.push(msg);setCnt();put(RKEY,{D,pending,at:Date.now()})};
-const saveAll=()=>{if(!pending.length)return;const ns=saved.concat(pending);if(!put(KEY,{D,changes:ns,at:Date.now()}))return false;saved=ns;pending=[];try{localStorage.removeItem(RKEY)}catch(e){}setCnt();toast('Sauvegardé : vos modifications sont visibles sur le site');return true};
+const saveAll=async()=>{if(!pending.length)return true;const ns=saved.concat(pending);if(!(await put(KEY,{D,changes:ns,at:Date.now()})))return false;saved=ns;pending=[];del(RKEY);setCnt();toast('Sauvegardé : vos modifications sont visibles sur le site');return true};
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._);t._=setTimeout(()=>t.classList.remove('on'),2400)};
 const vimeoId=u=>{u=String(u||'').trim();if(/^yt:[\w-]{11}$/.test(u))return u;
  const y=u.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/);if(y)return 'yt:'+y[1];
@@ -397,7 +402,7 @@ const doPublish=async()=>{
   const t=await gh('/git/trees',{method:'POST',body:JSON.stringify({base_tree:base.tree.sha,tree})});
   const c=await gh('/git/commits',{method:'POST',body:JSON.stringify({message:`Back office : ${saved.length} modification${saved.length>1?'s':''}\n\n`+saved.map(x=>'- '+x).join('\n'),tree:t.sha,parents:[ref.object.sha]})});
   await gh(`/git/refs/heads/${GH.branch}`,{method:'PATCH',body:JSON.stringify({sha:c.sha})});
-  D=out;saved=[];pending=[];try{localStorage.removeItem(KEY);localStorage.removeItem(RKEY);localStorage.setItem(PUBKEY,JSON.stringify(out))}catch(e){}
+  D=out;saved=[];pending=[];del(KEY);del(RKEY);try{localStorage.setItem(PUBKEY,JSON.stringify(out))}catch(e){}
   setCnt();document.querySelector('.draft')?.remove();render();
   st.innerHTML=`<h3>Publié ✓</h3><p>Vos modifications sont enregistrées. Le site en ligne sera à jour dans une à deux minutes.</p><div class="ft"><a class="btn" href="index.html">Voir le site</a><button class="btn pri" id="m-no">Fermer</button></div>`;$('#m-no').onclick=closeMd;
  }catch(e){
@@ -407,28 +412,29 @@ const doPublish=async()=>{
 const publishMd=()=>{mdBack=$('#pub');
  $('#mdb').innerHTML=`<h3>Publier ${saved.length} modification${saved.length>1?'s':''}</h3><ul>${saved.map(c=>`<li>${esc(c)}</li>`).join('')}</ul><p>Le site en ligne sera mis à jour dans une à deux minutes.</p><div class="ft"><button class="btn" id="m-no">Annuler</button><button class="btn pri" id="m-ok">Publier en ligne</button></div>`;
  md.classList.add('on');$('#m-ok').focus();$('#m-no').onclick=closeMd;$('#m-ok').onclick=doPublish};
-$('#pub').addEventListener('click',()=>{if(!getTok())return tokenForm();publishMd()});
+$('#pub').addEventListener('click',async()=>{if(pending.length){saved=saved.concat(pending);pending=[];setCnt();put(KEY,{D,changes:saved,at:Date.now()});del(RKEY)}if(!getTok())return tokenForm();publishMd()});
 const banner=html=>{document.querySelector('.draft')?.remove();const b=document.createElement('div');b.className='draft';b.innerHTML=html;document.querySelector('.top').after(b);return b};
 const when=at=>{const d=new Date(at);return d.toLocaleDateString('fr-FR')+' à '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})};
-$('#sav').addEventListener('click',()=>{if(saveAll()!==false)document.querySelector('.draft.rec')?.remove()});
+$('#sav').addEventListener('click',async()=>{if(await saveAll())document.querySelector('.draft.rec')?.remove()});
 document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='s'){e.preventDefault();saveAll()}});
 $('#see').addEventListener('click',e=>{if(!pending.length)return;e.preventDefault();mdBack=$('#see');
  $('#mdb').innerHTML=`<h3>${pending.length} modification${pending.length>1?'s':''} non sauvegardée${pending.length>1?'s':''}</h3><p>Le site affiche la dernière version sauvegardée. Sauvegarder maintenant pour voir vos changements ?</p><div class="ft"><button class="btn" id="m-no">Annuler</button><a class="btn" href="index.html">Voir sans sauvegarder</a><button class="btn pri" id="m-ok">Sauvegarder et voir</button></div>`;
- md.classList.add('on');$('#m-ok').focus();$('#m-no').onclick=closeMd;$('#m-ok').onclick=()=>{if(saveAll()!==false)location.href='index.html'}});
+ md.classList.add('on');$('#m-ok').focus();$('#m-no').onclick=closeMd;$('#m-ok').onclick=async()=>{if(await saveAll())location.href='index.html'}});
 addEventListener('beforeunload',e=>{if(pending.length){e.preventDefault();e.returnValue=''}});
 fetch('data/site.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
  try{const pub=JSON.parse(localStorage.getItem(PUBKEY)||'null');if(pub&&pub.updated&&(!d.updated||pub.updated>d.updated))d=pub;else localStorage.removeItem(PUBKEY)}catch(e){}
- const get=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
- const dr=get(KEY),rc=get(RKEY);
+ const old=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+ const get=async k=>{let v=null;try{v=await IDB.get(k)}catch(e){}if(!v){v=old(k);if(v){if(await put(k,v))try{localStorage.removeItem(k)}catch(e){}}}return v||null};
+ return Promise.all([get(KEY),get(RKEY)]).then(([dr,rc])=>{
  const fill=x=>{const b=Object.fromEntries(d.projects.map(p=>[p.slug,p]));x.projects.forEach(p=>{const q=b[p.slug];if(!q)return;if(!p.vimeo&&q.vimeo)p.vimeo=q.vimeo;if(!p.episodes&&q.episodes)p.episodes=q.episodes.map(e=>({...e}))});return x};
  D=dr&&dr.D?fill(dr.D):d;saved=dr&&dr.changes||[];if(rc&&rc.D)fill(rc.D);
  if(rc&&rc.D&&rc.pending&&rc.pending.length){D=rc.D;pending=rc.pending;
   const b=banner(`<span>${pending.length} modification${pending.length>1?'s':''} non sauvegardée${pending.length>1?'s':''} retrouvée${pending.length>1?'s':''} (${when(rc.at)}).</span><span style="display:flex;gap:8px"><button class="btn sm" id="r-drop">Les abandonner</button><button class="btn sm pri" id="r-keep">Sauvegarder</button></span>`);b.classList.add('rec');
-  $('#r-keep').onclick=()=>{if(saveAll()!==false)b.remove()};
-  $('#r-drop').onclick=()=>confirmMd('Abandonner ces modifications ?','Vous revenez à la dernière version sauvegardée.','Abandonner',()=>{try{localStorage.removeItem(RKEY)}catch(e){}location.reload()});
+  $('#r-keep').onclick=async()=>{if(await saveAll())b.remove()};
+  $('#r-drop').onclick=()=>confirmMd('Abandonner ces modifications ?','Vous revenez à la dernière version sauvegardée.','Abandonner',()=>{IDB.del(RKEY).finally(()=>{try{localStorage.removeItem(RKEY)}catch(e){}location.reload()})});
  }else if(saved.length){const b=banner(`<span>Version sauvegardée du ${when(dr.at)}, ${saved.length} modification${saved.length>1?'s':''} en attente de publication.</span><button class="btn sm" id="d-reset">Tout effacer</button>`);
-  $('#d-reset').onclick=()=>confirmMd('Tout effacer ?','Toutes vos modifications non publiées, sauvegardées ou non, seront perdues.','Effacer',()=>{try{localStorage.removeItem(KEY);localStorage.removeItem(RKEY)}catch(e){}location.reload()})}
- setCnt();render()}).catch(()=>{$('#main').innerHTML='<div class="empty">Impossible de charger les données du site.</div>'});
+  $('#d-reset').onclick=()=>confirmMd('Tout effacer ?','Toutes vos modifications non publiées, sauvegardées ou non, seront perdues.','Effacer',()=>{Promise.allSettled([IDB.del(KEY),IDB.del(RKEY)]).then(()=>{try{localStorage.removeItem(KEY);localStorage.removeItem(RKEY)}catch(e){}location.reload()})})}
+ setCnt();render()})}).catch(()=>{$('#main').innerHTML='<div class="empty">Impossible de charger les données du site.</div>'});
 }
 </script>
 </body>
