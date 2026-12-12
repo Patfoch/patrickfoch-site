@@ -59,6 +59,12 @@ b.addEventListener('click', () => { const o = n.classList.toggle('open'); b.setA
 n.addEventListener('click', e => { if (e.target.closest('a') && !e.target.closest('.sub>a')) { n.classList.remove('open'); b.setAttribute('aria-expanded', false); } });
 
 window.PREVIEW = false; // site réel : les vidéos se lisent dans la page
+// real proportions of a Vimeo video, read from Vimeo's public oEmbed service (cached for the visit)
+window.vimeoSize = (id, h) => { const k = 'vs:' + id; try { const c = sessionStorage.getItem(k); if (c) return Promise.resolve(JSON.parse(c)); } catch (e) {}
+  const url = 'https://vimeo.com/' + encodeURIComponent(id) + (h ? '/' + encodeURIComponent(h) : '');
+  return fetch('https://vimeo.com/api/oembed.json?url=' + encodeURIComponent(url)).then(r => r.ok ? r.json() : null)
+    .then(o => { const s = o && o.width && o.height ? { w: o.width, h: o.height } : null; if (s) try { sessionStorage.setItem(k, JSON.stringify(s)); } catch (e) {} return s; })
+    .catch(() => null); };
 // helpers shared by page scripts
 window.esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const readDraft = () => new Promise(res => { try { const r = indexedDB.open('pf-admin', 1);

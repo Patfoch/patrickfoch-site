@@ -31,7 +31,7 @@ a{color:inherit}
 <div id="hd"></div>
 
 <style>
-.hero{position:relative;height:min(88vh,860px);min-height:440px;overflow:hidden;display:flex;align-items:flex-end}
+.hero{position:relative;background:#000;height:min(88vh,860px);min-height:440px;overflow:hidden;display:flex;align-items:flex-end}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:drift 24s ease-in-out infinite alternate}
 @keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.1) translateY(-1.5%)}}
 .hero .bgv{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border:0;pointer-events:none;opacity:0;transition:opacity 1.2s}
@@ -151,8 +151,10 @@ a{color:inherit}
 const heroVideo=ref=>{
   if(!ref||window.PREVIEW||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const [id,h]=String(ref).split(':'),f=document.getElementById('bgv'),box=f.parentElement;
-  const fit=()=>{const W=box.clientWidth,H=box.clientHeight,w=Math.max(W,H*16/9);f.style.width=w+'px';f.style.height=w*9/16+'px'};
+  let r=16/9;
+  const fit=()=>{const W=box.clientWidth,H=box.clientHeight,w=Math.max(W,H*r);f.style.width=Math.ceil(w)+2+'px';f.style.height=Math.ceil(w/r)+2+'px'};
   new ResizeObserver(fit).observe(box);fit();
+  vimeoSize(id,h).then(v=>{if(v){r=v.w/v.h;fit()}});
   f.src=`https://player.vimeo.com/video/${encodeURIComponent(id)}?${h?'h='+encodeURIComponent(h)+'&':''}background=1&autoplay=1&loop=1&muted=1&dnt=1`;
   f.hidden=false;f.addEventListener('load',()=>setTimeout(()=>{f.classList.add('on');box.classList.add('vid')},900));
 };
