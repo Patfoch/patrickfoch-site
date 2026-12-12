@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallery | Patrick Foch</title>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.gh{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border:1px solid #666;border-radius:999px;text-decoration:none;font-size:14px;letter-spacing:.06em}
+.back:hover{border-color:var(--gold);color:var(--gold)}
+.pics{columns:3 260px;column-gap:clamp(10px,1.4vw,18px);padding-bottom:clamp(40px,6vw,72px)}
+.pics button{display:block;width:100%;margin:0 0 clamp(10px,1.4vw,18px);padding:0;border:0;background:none;cursor:zoom-in;break-inside:avoid}
+.pics img{width:100%;transition:filter .3s}
+.pics button:hover img{filter:brightness(1.15)}
+.empty{padding:48px 0 80px;color:var(--soft)}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.95);display:none;align-items:center;justify-content:center}
+.lb.on{display:flex}
+.lb img{max-width:92vw;max-height:86vh;object-fit:contain}
+.lb button{position:absolute;width:48px;height:48px;border:0;border-radius:50%;background:rgba(255,255,255,.08);color:#fff;font-size:26px;cursor:pointer}
+.lb .x{top:16px;right:16px}.lb .pv{left:12px;top:50%;transform:translateY(-50%)}.lb .nx{right:12px;top:50%;transform:translateY(-50%)}
+.lb .n{position:absolute;bottom:16px;left:0;right:0;text-align:center;font-size:13px;color:#aaa}
+</style>
+</head>
+<body data-page="ai">
+<div id="hd"></div>
+<main class="wrap">
+ <div class="ptitle gh"><h1 id="t">GALLERY</h1><a class="back" href="ai-gallery.html">BACK</a></div>
+ <div class="pics" id="g"></div>
+</main>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image agrandie"><img alt=""><button class="x" aria-label="Fermer">×</button><button class="pv" aria-label="Précédente">‹</button><button class="nx" aria-label="Suivante">›</button><div class="n"></div></div>
+<div id="ft"></div>
+<script src="js/layout.js"></script>
+<script>
+{
+let data,imgs=[],cur=0;
+const lb=document.getElementById('lb'),li=lb.querySelector('img'),ln=lb.querySelector('.n');
+const show=i=>{cur=(i+imgs.length)%imgs.length;li.src=imgs[cur];ln.textContent=(cur+1)+' / '+imgs.length};
+const open=i=>{show(i);lb.classList.add('on');lb.querySelector('.x').focus()};
+const close=()=>lb.classList.remove('on');
+lb.querySelector('.x').addEventListener('click',close);
+lb.querySelector('.pv').addEventListener('click',()=>show(cur-1));
+lb.querySelector('.nx').addEventListener('click',()=>show(cur+1));
+lb.addEventListener('click',e=>{if(e.target===lb)close()});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+let sx=0;lb.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+lb.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1))});
+const render=()=>{
+  const g=data.galleries.find(x=>x.slug===location.hash.slice(1))||data.galleries[0];
+  document.getElementById('t').textContent=g.title;document.title=g.title+' | Patrick Foch';
+  imgs=g.images;
+  const out=document.getElementById('g');
+  out.className=imgs.length?'pics':'empty';
+  out.innerHTML=imgs.length?imgs.map((s,i)=>`<button data-i="${i}" aria-label="Agrandir l'image ${i+1}"><img src="${esc(s)}" alt="" loading="lazy"></button>`).join(''):'Images à ajouter depuis le back office.';
+};
+document.getElementById('g').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)open(+b.dataset.i)});
+loadSite().then(d=>{data=d;render();addEventListener('hashchange',render)});
+}
+</script>
+</body>
+</html>

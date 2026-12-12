@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Back office | Patrick Foch</title>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm working tool, same family as the site. IDEA: an editing desk next to the screening room.
+   PICTURE: the list of films with their thumbnails is the picture. COLOUR and TYPE: near-black panels, gold for actions, Jost.
+   LAYOUT: sidebar of sections, list in the middle, editor drawer on the right; on phones, tabs at top and editor full screen. */
+:root{color-scheme:dark;--bg:#0d0d0d;--panel:#171717;--line:#2a2a2a;--ink:#f1f1f1;--mut:#9a9a9a;--gold:#a8916b;--gold2:#c3ab82;--red:#d0675c;--ok:#7fae7a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Jost,Helvetica,Arial,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;height:64px;padding:0 max(2vw,14px);background:#000;border-bottom:1px solid var(--line)}
+.top .logo{display:flex;align-items:center;gap:10px;color:var(--gold);font-size:14px;letter-spacing:.05em;text-decoration:none}
+.top .logo svg{width:30px;height:30px}
+.top .tag{font-size:12px;color:var(--mut);border:1px solid var(--line);border-radius:4px;padding:2px 8px}
+.top .sp{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border:1px solid #444;border-radius:8px;background:none;cursor:pointer;text-decoration:none;font-size:15px;transition:border-color .2s,background .2s}
+.btn:hover{border-color:var(--gold)}
+a.btn{color:inherit;white-space:nowrap}.top .btn{white-space:nowrap}
+.btn.pri{background:var(--gold);border-color:var(--gold);color:#111;font-weight:500}
+.btn.pri:hover{background:var(--gold2)}
+.btn.pri[disabled]{opacity:.45;cursor:default}
+.btn.dang{border-color:#5a2f2b;color:var(--red)}
+.btn.sm{min-height:36px;padding:4px 10px;font-size:14px}
+.btn.sv:not([disabled]){border-color:var(--gold);color:var(--gold2)}
+.btn[disabled]{opacity:.45;cursor:default}
+.badge{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#111;color:var(--gold);font-size:13px}
+@media(max-width:640px){.top .tag{display:none}.top{gap:8px}.top .btn{padding:6px 10px;font-size:14px}.top .logo span{display:none}}
+@media(max-width:420px){.top .logo{font-size:0}.top .btn{padding:6px 8px;font-size:13px;gap:5px}.top .badge{min-width:18px;height:18px;font-size:11px}}
+</style>
+<div class="top">
+ <a class="logo" href="index.html"><svg viewBox="0 0 40 40" fill="none" stroke="#a8916b" stroke-width="1.4"><circle cx="20" cy="20" r="18"/><path d="M20 2v36M7 7l26 26M2 20h18M20 9h11"/></svg>PATRICK FOCH</a>
+ <span class="tag">Back office, maquette</span>
+ <span class="sp"></span>
+ <a class="btn pv" href="index.html" id="see">Voir le site</a>
+ <button class="btn sv" id="sav" disabled>Sauvegarder <span class="badge" id="scnt">0</span></button>
+ <button class="btn pri" id="pub" disabled title="Sauvegardez d'abord vos modifications">Publier <span class="badge" id="cnt">0</span></button>
+</div>
+
+<style>
+.app{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:calc(100vh - 64px)}
+.side{border-right:1px solid var(--line);padding:18px 10px;background:#0a0a0a}
+.side h4{margin:18px 10px 6px;font-size:12px;font-weight:500;color:var(--mut);letter-spacing:.06em}
+.side h4:first-child{margin-top:0}
+.side button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:42px;padding:8px 12px;border:0;border-radius:8px;background:none;text-align:left;cursor:pointer;color:#ddd}
+.side button:hover{background:#151515}
+.side button[aria-current]{background:#1d1a14;color:var(--gold2)}
+.side small{color:var(--mut);font-size:13px}
+@media(max-width:820px){
+ .app{grid-template-columns:1fr}
+ .side{display:flex;gap:6px;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:10px;scroll-snap-type:x mandatory}
+ .side h4{display:none}
+ .side button{flex:none;width:auto;white-space:nowrap;scroll-snap-align:start;gap:8px}
+}
+</style>
+<div class="app">
+<nav class="side" id="side" aria-label="Sections du back office"></nav>
+
+<style>
+main{padding:clamp(18px,3vw,36px) max(3vw,14px) 80px;max-width:1100px}
+.mh{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.mh h1{margin:0;font-weight:500;font-size:clamp(24px,2.6vw,32px);color:var(--gold)}
+.mh p{margin:4px 0 0;color:var(--mut);font-size:15px;max-width:60ch}
+.search{width:min(320px,100%);min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:16px}
+.sect{margin:26px 0 8px;font-size:13px;color:var(--mut);letter-spacing:.06em}
+.list{display:flex;flex-direction:column;gap:8px}
+.row{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:14px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--panel);transition:border-color .2s,transform .2s}
+.row:hover{border-color:#3d3d3d}
+.row.flash{border-color:var(--gold)}
+.row .th{aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:radial-gradient(circle at 30% 20%,#2a251d,#0b0b0b 70%);display:grid;place-items:center;color:#6f6656;font-size:11px;text-align:center}
+.row .th img{width:100%;height:100%;object-fit:cover}
+.row b{display:block;font-weight:500;line-height:1.25}
+.row span{display:block;color:var(--mut);font-size:14px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .flags{display:flex;gap:6px;margin-top:4px;flex-wrap:wrap}
+.flag{font-size:12px;padding:1px 7px;border-radius:4px;border:1px solid #3a3a3a;color:var(--mut)}
+.flag.ok{border-color:#35502f;color:var(--ok)}.flag.no{border-color:#5a2f2b;color:var(--red)}
+.acts{display:flex;gap:6px;align-items:center}
+.ico{display:grid;place-items:center;width:40px;height:40px;border:1px solid #333;border-radius:8px;background:none;cursor:pointer}
+.ico:hover{border-color:var(--gold)}
+.ico[disabled]{opacity:.3;cursor:default}
+.ico svg{width:18px;height:18px}
+.empty{padding:28px;text-align:center;color:var(--mut);border:1px dashed #333;border-radius:10px}
+@media(max-width:600px){.row{grid-template-columns:84px minmax(0,1fr)}.acts{grid-column:1/-1;justify-content:flex-end}}
+</style>
+<main id="main"><p style="color:var(--mut)">Chargement…</p></main>
+</div>
+
+<style>
+.dr{position:fixed;inset:0;z-index:40;display:none}
+.dr.on{display:block}
+.dr .bg{position:absolute;inset:0;background:rgba(0,0,0,.6)}
+.dr .pn{position:absolute;top:0;right:0;bottom:0;width:min(560px,100%);background:#121212;border-left:1px solid var(--line);display:flex;flex-direction:column;animation:in .25s ease-out}
+@keyframes in{from{transform:translateX(30px);opacity:0}}
+.dr header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.dr header h2{margin:0;font-size:20px;font-weight:500}
+.dr .bd{flex:1;overflow:auto;padding:18px}
+.dr footer{display:flex;gap:10px;justify-content:space-between;padding:12px 18px;border-top:1px solid var(--line);flex-wrap:wrap}
+.f{margin-bottom:16px}
+.f label{display:block;margin-bottom:6px;font-size:14px;color:#cfcfcf}
+.f .hint{margin-top:5px;font-size:13px;color:var(--mut)}
+.f input[type=text],.f input[type=url],.f select,.f textarea{width:100%;min-height:44px;padding:9px 12px;border:1px solid #333;border-radius:8px;background:#0b0b0b;font-size:16px}
+.f textarea{min-height:110px;resize:vertical;line-height:1.5}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.two{grid-template-columns:1fr}}
+.drop{position:relative;display:grid;place-items:center;aspect-ratio:16/9;border:1px dashed #444;border-radius:10px;overflow:hidden;cursor:pointer;background:#0b0b0b;text-align:center;color:var(--mut);font-size:14px;padding:10px}
+.drop:hover,.drop.over{border-color:var(--gold);color:var(--gold2)}
+.drop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.drop .chg{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.75);padding:4px 10px;border-radius:6px;font-size:13px;color:#fff}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.vm{font-size:13px;margin-top:6px}.vm.ok{color:var(--ok)}.vm.no{color:var(--red)}
+.epl{display:flex;flex-direction:column;gap:8px}
+.epr{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px;border:1px solid #2a2a2a;border-radius:8px;background:#0b0b0b}
+.ept{position:relative;display:grid;place-items:center;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:radial-gradient(circle at 30% 20%,#2a251d,#111 70%);cursor:pointer;color:var(--gold);font-size:20px}
+.ept img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ept input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.epf{display:flex;flex-direction:column;gap:6px}
+.epf input{width:100%;min-height:40px;padding:7px 10px;border:1px solid #333;border-radius:7px;background:#121212;font-size:16px}
+.epf small{margin:0;font-size:12px}
+.epa{display:flex;flex-direction:column;gap:4px}
+.epa .ico{width:34px;height:34px}
+@media(max-width:480px){.epr{grid-template-columns:70px minmax(0,1fr)}.epa{grid-column:1/-1;flex-direction:row;justify-content:flex-end}}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.gi{position:relative;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:#0b0b0b;border:1px solid #2c2c2c}
+.gi img{width:100%;height:100%;object-fit:cover}
+.gi .ga{position:absolute;inset:auto 4px 4px 4px;display:flex;justify-content:space-between;gap:4px}
+.gi .ga button{width:32px;height:32px;border:0;border-radius:6px;background:rgba(0,0,0,.75);cursor:pointer;display:grid;place-items:center}
+.gi .ga svg{width:15px;height:15px}
+.gi .n{position:absolute;top:4px;left:4px;background:rgba(0,0,0,.75);font-size:12px;padding:0 6px;border-radius:4px}
+.addimg{display:grid;place-items:center;aspect-ratio:4/3;border:1px dashed #444;border-radius:8px;color:var(--mut);cursor:pointer;position:relative;font-size:14px;text-align:center;padding:6px}
+.addimg:hover{border-color:var(--gold);color:var(--gold2)}
+.addimg input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.pick{display:flex;flex-direction:column;gap:6px;max-height:50vh;overflow:auto}
+.pick label{display:flex;align-items:center;gap:10px;padding:6px;border:1px solid #2a2a2a;border-radius:8px;cursor:pointer}
+.pick img,.pick .ph{width:64px;aspect-ratio:16/9;object-fit:cover;border-radius:4px;background:#222;flex:none}
+.pick input{width:20px;height:20px;accent-color:var(--gold)}
+</style>
+<div class="dr" id="dr" role="dialog" aria-modal="true" aria-labelledby="drt">
+ <div class="bg" data-close></div>
+ <div class="pn"><header><h2 id="drt"></h2><button class="ico" data-close aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header><div class="bd" id="drb"></div><footer id="drf"></footer></div>
+</div>
+
+<style>
+.md{position:fixed;inset:0;z-index:60;display:none;place-items:center;background:rgba(0,0,0,.7);padding:16px}
+.md.on{display:grid}
+.md .box{width:min(460px,100%);background:#151515;border:1px solid var(--line);border-radius:12px;padding:22px}
+.md h3{margin:0 0 8px;font-weight:500;font-size:20px}
+.md p{margin:0 0 10px;color:#cfcfcf}
+.md ul{margin:0 0 12px;padding-left:18px;color:var(--mut);font-size:14px;max-height:180px;overflow:auto}
+.md .ft{display:flex;justify-content:flex-end;gap:10px;margin-top:16px;flex-wrap:wrap}
+.draft{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px max(2vw,14px);background:#1d1a14;border-bottom:1px solid #3a3226;color:#e3d3b2;font-size:14px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(20px);z-index:70;background:#1d1a14;border:1px solid var(--gold);color:#eee;padding:10px 16px;border-radius:8px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:92vw}
+.toast.on{opacity:1;transform:translateX(-50%)}
+</style>
+<div class="md" id="md" role="alertdialog" aria-modal="true"><div class="box" id="mdb"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const IC={
+ up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 15 6-6 6 6"/></svg>',
+ dn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>',
+ lt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 6-6 6 6 6"/></svg>',
+ rt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg>',
+ ed:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16Z"/></svg>',
+ del:'<svg viewBox="0 0 24 24" fill="none" stroke="#d0675c" stroke-width="2"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>'
+};
+let D,view='shorts',pending=[],saved=[],q='';
+const CATS=[['shorts','Shorts'],['documentaries','Documentaries'],['ads','Ads / Corporate / Events'],['news','Actualités (accueil)']];
+const KEY='pf-draft-v1',RKEY='pf-unsaved-v1';
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){toast('Mémoire du navigateur pleine, allégez les images');return false}};
+const setCnt=()=>{$('#scnt').textContent=pending.length;$('#sav').disabled=!pending.length;$('#cnt').textContent=saved.length;$('#pub').disabled=!saved.length||pending.length>0;
+ $('#pub').title=pending.length?'Sauvegardez d\'abord vos modifications':saved.length?'':'Rien à publier'};
+const log=msg=>{pending.push(msg);setCnt();put(RKEY,{D,pending,at:Date.now()})};
+const saveAll=()=>{if(!pending.length)return;const ns=saved.concat(pending);if(!put(KEY,{D,changes:ns,at:Date.now()}))return false;saved=ns;pending=[];try{localStorage.removeItem(RKEY)}catch(e){}setCnt();toast('Sauvegardé : vos modifications sont visibles sur le site');return true};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._);t._=setTimeout(()=>t.classList.remove('on'),2400)};
+const vimeoId=u=>{u=String(u||'').trim();if(/^yt:[\w-]{11}$/.test(u))return u;
+ const y=u.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/);if(y)return 'yt:'+y[1];
+ const m=u.match(/(?:vimeo\.com\/(?:.*\/)?|^)(\d{6,12})(?:$|[/?#])/);return m?m[1]:''};
+const vidURL=r=>!r?'':r.startsWith('yt:')?'https://youtu.be/'+r.slice(3):'https://vimeo.com/'+r;
+const vidLabel=r=>r.startsWith('yt:')?'Vidéo YouTube '+r.slice(3)+' reconnue':'Vidéo Vimeo n° '+r+' reconnue';
+const slugify=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'projet';
+const thumbBox=src=>src?`<img src="${esc(src)}" alt="">`:'sans vignette';
+
+// ---------- sidebar
+const side=()=>{
+ const n=c=>D.projects.filter(p=>p.cat===c).length;
+ $('#side').innerHTML=`<h4>FILMS</h4>${CATS.map(([id,l])=>`<button data-v="${id}"${view===id?' aria-current="page"':''}>${l}<small>${n(id)}</small></button>`).join('')}
+ <h4>PAGES</h4><button data-v="home"${view==='home'?' aria-current="page"':''}>Accueil, portfolio</button>
+ <button data-v="gal"${view==='gal'?' aria-current="page"':''}>AI Gallery<small>${D.galleries.length}</small></button>
+ <button data-v="txt"${view==='txt'?' aria-current="page"':''}>Textes</button>`;
+};
+$('#side').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;view=b.dataset.v;q='';render()});
+
+// ---------- main views
+const projRow=(p,i,arr)=>`<div class="row" data-slug="${esc(p.slug)}">
+ <div class="th">${thumbBox(p.thumb)}</div>
+ <div><b>${esc(p.title)}</b><span>${esc(p.sub||'')}</span>
+  <div class="flags">${p.episodes&&p.episodes.length?(()=>{const e=p.episodes,m=e.filter(x=>!x.vimeo).length;return `<span class="flag">Série · ${e.length} ép.</span><span class="flag ${m?'no':'ok'}">${m?m+' sans vidéo':'Vidéos ✓'}</span>`})():`<span class="flag ${p.vimeo?'ok':'no'}">${p.vimeo?(p.vimeo.startsWith('yt:')?'YouTube ✓':'Vimeo ✓'):'Vidéo manquante'}</span>`}${p.thumb?'':'<span class="flag no">Vignette manquante</span>'}${D.home.portfolio.includes(p.slug)?'<span class="flag">Sur l\'accueil</span>':''}</div></div>
+ <div class="acts">${q?'':`<button class="ico" data-a="up" aria-label="Monter"${i===0?' disabled':''}>${IC.up}</button><button class="ico" data-a="dn" aria-label="Descendre"${i===arr.length-1?' disabled':''}>${IC.dn}</button>`}<button class="ico" data-a="ed" aria-label="Modifier ${esc(p.title)}">${IC.ed}</button></div></div>`;
+
+const render=()=>{
+ side();const m=$('#main');
+ if(CATS.some(c=>c[0]===view)){
+  const cat=D.categories.find(c=>c.id===view);
+  const all=D.projects.filter(p=>p.cat===view);
+  const f=q?all.filter(p=>(p.title+' '+p.sub).toLowerCase().includes(q.toLowerCase())):all;
+  const label=CATS.find(c=>c[0]===view)[1];
+  let body;
+  if(!f.length)body=`<div class="empty">${q?'Aucun film ne correspond à cette recherche.':'Aucun film dans cette rubrique pour l\'instant.'}</div>`;
+  else if(cat.sections&&!q)body=cat.sections.map(s=>{const l=f.filter(p=>p.section===s);return `<div class="sect">${esc(s)}</div><div class="list">${l.length?l.map(projRow).join(''):'<div class="empty">Vide</div>'}</div>`}).join('');
+  else body=`<div class="list">${f.map(projRow).join('')}</div>`;
+  m.innerHTML=`<div class="mh"><div><h1>${label}</h1><p>${view==='news'?'Projets récents affichables sur l\'accueil.':'L\'ordre ci-dessous est celui de la page du site.'}</p></div>
+   <div style="display:flex;gap:10px;flex-wrap:wrap"><input class="search" type="search" placeholder="Rechercher un film" value="${esc(q)}" aria-label="Rechercher"><button class="btn pri" data-a="new">+ Ajouter un film</button></div></div>${body}`;
+  const s=m.querySelector('.search');s.addEventListener('input',()=>{q=s.value;const pos=s.selectionStart;render();const n=$('#main .search');n.focus();n.setSelectionRange(pos,pos)});
+ }else if(view==='home'){
+  const by=Object.fromEntries(D.projects.map(p=>[p.slug,p]));
+  const l=D.home.portfolio.map(k=>by[k]).filter(Boolean);
+  m.innerHTML=`<div class="mh"><div><h1>Accueil, portfolio</h1><p>Les cartes « Latest projects and news » de la page d'accueil, dans cet ordre. Six cartes donnent deux rangées pleines.</p></div><button class="btn pri" data-a="pickhome">Choisir les films</button></div>
+   <div class="list">${l.map((p,i,a)=>`<div class="row" data-home="${esc(p.slug)}"><div class="th">${thumbBox(p.thumb)}</div><div><b>${esc(p.title)}</b><span>${esc(p.sub||'')}</span></div><div class="acts"><button class="ico" data-a="hup" aria-label="Monter"${i===0?' disabled':''}>${IC.up}</button><button class="ico" data-a="hdn" aria-label="Descendre"${i===a.length-1?' disabled':''}>${IC.dn}</button><button class="ico" data-a="hrm" aria-label="Retirer de l'accueil">${IC.del}</button></div></div>`).join('')||'<div class="empty">Aucun film sur l\'accueil.</div>'}</div>`;
+ }else if(view==='gal'){
+  m.innerHTML=`<div class="mh"><div><h1>AI Gallery</h1><p>Chaque galerie a une image de couverture et ses images, dans l'ordre d'affichage.</p></div><button class="btn pri" data-a="newgal">+ Nouvelle galerie</button></div>
+   <div class="list">${D.galleries.map((g,i,a)=>`<div class="row" data-gal="${i}"><div class="th">${thumbBox(g.cover)}</div><div><b>${esc(g.title)}</b><span>${g.images.length} image${g.images.length>1?'s':''}</span></div><div class="acts"><button class="ico" data-a="gup" aria-label="Monter"${i===0?' disabled':''}>${IC.up}</button><button class="ico" data-a="gdn" aria-label="Descendre"${i===a.length-1?' disabled':''}>${IC.dn}</button><button class="ico" data-a="ged" aria-label="Modifier ${esc(g.title)}">${IC.ed}</button></div></div>`).join('')}</div>`;
+ }else if(view==='txt'){
+  m.innerHTML=`<div class="mh"><div><h1>Textes</h1><p>Présentation de l'accueil et textes d'introduction des rubriques.</p></div></div>
+   <div style="max-width:720px">
+   <div class="f"><label for="t-en">About me, anglais</label><textarea id="t-en" data-t="bio_en">${esc(D.texts.bio_en)}</textarea></div>
+   <div class="f"><label for="t-fr">About me, français</label><textarea id="t-fr" data-t="bio_fr">${esc(D.texts.bio_fr)}</textarea></div>
+   ${D.categories.filter(c=>c.intro).map(c=>`<div class="f"><label for="ci-${c.id}">Introduction ${esc(c.title)}</label><textarea id="ci-${c.id}" data-ci="${c.id}" style="min-height:80px">${esc(c.intro)}</textarea></div>`).join('')}
+   <button class="btn pri" data-a="savetxt">Enregistrer les textes</button></div>`;
+ }
+};
+
+const move=(arr,i,j)=>{const [x]=arr.splice(i,1);arr.splice(j,0,x)};
+const swapProj=(slug,dir)=>{
+ const p=D.projects.find(x=>x.slug===slug);
+ const peers=D.projects.filter(x=>x.cat===p.cat&&(x.section||'')===(p.section||''));
+ const k=peers.indexOf(p),o=peers[k+dir];if(!o)return;
+ const a=D.projects.indexOf(p),b=D.projects.indexOf(o);D.projects[a]=o;D.projects[b]=p;
+ log(`Ordre modifié : ${p.title}`);render();const r=document.querySelector(`.row[data-slug="${CSS.escape(slug)}"]`);if(r){r.classList.add('flash');r.querySelector(`[data-a="${dir<0?'up':'dn'}"]:not([disabled])`)?.focus();setTimeout(()=>r.classList.remove('flash'),600)}
+};
+
+$('#main').addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,row=b.closest('.row');
+ if(a==='up'||a==='dn')swapProj(row.dataset.slug,a==='up'?-1:1);
+ if(a==='ed')editProject(D.projects.find(p=>p.slug===row.dataset.slug));
+ if(a==='new')editProject(null);
+ const H=D.home.portfolio;
+ if(a==='hup'||a==='hdn'){const i=H.indexOf(row.dataset.home);move(H,i,i+(a==='hup'?-1:1));log('Ordre de l\'accueil modifié');render()}
+ if(a==='hrm'){H.splice(H.indexOf(row.dataset.home),1);log('Film retiré de l\'accueil');render();toast('Retiré de l\'accueil (le film reste dans sa rubrique)')}
+ if(a==='pickhome')pickHome();
+ const G=D.galleries;
+ if(a==='gup'||a==='gdn'){const i=+row.dataset.gal;move(G,i,i+(a==='gup'?-1:1));log('Ordre des galeries modifié');render()}
+ if(a==='ged')editGallery(G[+row.dataset.gal]);
+ if(a==='newgal')editGallery(null);
+ if(a==='savetxt'){let n=0;document.querySelectorAll('[data-t]').forEach(t=>{if(D.texts[t.dataset.t]!==t.value){D.texts[t.dataset.t]=t.value;n++}});
+  document.querySelectorAll('[data-ci]').forEach(t=>{const c=D.categories.find(c=>c.id===t.dataset.ci);if(c.intro!==t.value){c.intro=t.value;n++}});
+  if(n){log(`Textes modifiés (${n})`);toast('Textes enregistrés, pensez à publier')}else toast('Aucun changement')}
+});
+
+// ---------- drawer
+const dr=$('#dr');let lastFocus;
+const openDr=(title,body,foot)=>{lastFocus=document.activeElement;$('#drt').textContent=title;$('#drb').innerHTML=body;$('#drf').innerHTML=foot;dr.classList.add('on');document.body.style.overflow='hidden';setTimeout(()=>$('#drb').querySelector('input,textarea,select')?.focus(),50)};
+const closeDr=()=>{dr.classList.remove('on');document.body.style.overflow='';lastFocus?.focus()};
+dr.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeDr()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#md').classList.contains('on'))closeMd();else if(dr.classList.contains('on'))closeDr()}});
+
+const readImg=(file,cb,max=1600)=>{if(!file||!file.type.startsWith('image/'))return toast('Choisissez une image (JPEG, PNG ou WebP)');
+ const url=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);cb(c.toDataURL('image/jpeg',.82))};im.onerror=()=>toast('Image illisible');im.src=url};
+const wireDrop=(el,cb)=>{const inp=el.querySelector('input');inp.addEventListener('change',()=>readImg(inp.files[0],cb));
+ el.addEventListener('dragover',e=>{e.preventDefault();el.classList.add('over')});el.addEventListener('dragleave',()=>el.classList.remove('over'));
+ el.addEventListener('drop',e=>{e.preventDefault();el.classList.remove('over');readImg(e.dataTransfer.files[0],cb)})};
+
+const fillDrop=(el,src,cb)=>{const n=el.cloneNode(false);n.innerHTML=`<img src="${src}" alt=""><span class="chg">Changer</span><input type="file" accept="image/*" aria-label="Changer l'image">`;el.replaceWith(n);wireDrop(n,cb)};
+const editProject=p=>{
+ const isNew=!p;const cur=p?{...p}:{slug:'',cat:CATS.some(c=>c[0]===view)?view:'shorts',title:'',sub:'',credits:'',thumb:'',vimeo:'',section:''};
+ const secs=D.categories.find(c=>c.id==='ads').sections;
+ openDr(isNew?'Nouveau film':'Modifier le film',`
+  <div class="f"><label>Vignette</label><div class="drop" id="dp">${cur.thumb?`<img src="${esc(cur.thumb)}" alt=""><span class="chg">Changer</span>`:'Glissez une image ici ou touchez pour choisir<br>Format 16:9 conseillé, 1600 px de large'}<input type="file" accept="image/*" aria-label="Choisir une vignette"></div></div>
+  <div class="f"><label for="e-t">Titre</label><input type="text" id="e-t" value="${esc(cur.title)}" required></div>
+  <div class="f"><label for="e-s">Sous-titre</label><input type="text" id="e-s" value="${esc(cur.sub)}"><div class="hint">Une ligne : client, diffuseur, rôle…</div></div>
+  <div class="f"><label style="display:flex;align-items:center;gap:10px;cursor:pointer"><input type="checkbox" id="e-ser"${cur.episodes&&cur.episodes.length?' checked':''} style="width:18px;height:18px;accent-color:#a8916b"> C'est une série (plusieurs épisodes)</label></div>
+  <div id="serbox"><div class="f"><label>Épisodes <span id="epn" style="color:var(--mut)"></span></label><div id="epl" class="epl"></div><button type="button" class="btn sm" id="ep-add" style="margin-top:8px">+ Ajouter un épisode</button><div class="hint">Vignette facultative : sans elle, on reprend celle de la série.</div></div></div>
+  <div class="f" id="vfield"><label for="e-v">Lien de la vidéo (Vimeo ou YouTube)</label><input type="url" id="e-v" value="${esc(vidURL(cur.vimeo))}" placeholder="https://vimeo.com/… ou https://youtu.be/…"><div class="vm" id="vm"></div></div>
+  <div class="two"><div class="f"><label for="e-c">Rubrique</label><select id="e-c">${CATS.map(([id,l])=>`<option value="${id}"${cur.cat===id?' selected':''}>${l}</option>`).join('')}</select></div>
+  <div class="f" id="secf"><label for="e-x">Sous-section</label><select id="e-x">${secs.map(s=>`<option${cur.section===s?' selected':''}>${s}</option>`).join('')}</select></div></div>
+  <div class="f"><label for="e-cr">Crédits</label><textarea id="e-cr">${esc(cur.credits)}</textarea></div>
+  <div class="f"><label><input type="checkbox" id="e-h"${D.home.portfolio.includes(cur.slug)?' checked':''} style="width:18px;height:18px;vertical-align:-3px;accent-color:#a8916b"> Afficher sur l'accueil</label></div>`,
+  `${isNew?'<span></span>':'<button class="btn dang" id="e-del">Supprimer</button>'}<div style="display:flex;gap:10px"><button class="btn" data-close>Annuler</button><button class="btn pri" id="e-ok">${isNew?'Ajouter':'Enregistrer'}</button></div>`);
+ let thumb=cur.thumb;
+ const setThumb=src=>{thumb=src;fillDrop($('#dp'),src,setThumb)};wireDrop($('#dp'),setThumb);
+ const vi=$('#e-v'),vm=$('#vm');const chk=()=>{const v=vi.value.trim();if(!v){vm.className='vm';vm.textContent='';return}const id=vimeoId(v);vm.className='vm '+(id?'ok':'no');vm.textContent=id?vidLabel(id):'Lien non reconnu, collez l\'adresse de la vidéo sur Vimeo ou YouTube'};vi.addEventListener('input',chk);chk();
+ let eps=(cur.episodes||[]).map(e=>({...e}));
+ const epl=$('#epl'),drawEps=()=>{$('#epn').textContent=`(${eps.length})`;
+  epl.innerHTML=eps.map((e,i)=>`<div class="epr" data-i="${i}"><label class="ept" title="Vignette de l'épisode">${e.thumb?`<img src="${esc(e.thumb)}" alt="">`:`<span>${i+1}</span>`}<input type="file" accept="image/*" aria-label="Vignette de l'épisode ${i+1}"></label>
+   <div class="epf"><input type="text" data-k="title" value="${esc(e.title)}" placeholder="Titre de l'épisode ${i+1}" aria-label="Titre de l'épisode ${i+1}"><input type="url" data-k="vimeo" value="${esc(vidURL(e.vimeo))}" placeholder="Lien Vimeo ou YouTube" aria-label="Lien vidéo de l'épisode ${i+1}"><small class="vm ${e.vimeo?'ok':''}">${e.vimeo?esc(vidLabel(e.vimeo)):''}</small></div>
+   <div class="epa"><button type="button" class="ico" data-m="-1" aria-label="Monter"${i===0?' disabled':''}>${IC.up}</button><button type="button" class="ico" data-m="1" aria-label="Descendre"${i===eps.length-1?' disabled':''}>${IC.dn}</button><button type="button" class="ico" data-x aria-label="Retirer l'épisode ${i+1}">${IC.del}</button></div></div>`).join('')||'<div class="empty" style="padding:14px">Aucun épisode.</div>'};
+ epl.addEventListener('input',e=>{const r=e.target.closest('.epr'),k=e.target.dataset.k;if(!r||!k)return;const ep=eps[+r.dataset.i];
+  if(k==='title')ep.title=e.target.value;else{const id=vimeoId(e.target.value);ep.vimeo=id;const sm=r.querySelector('small');sm.className='vm '+(e.target.value.trim()?(id?'ok':'no'):'');sm.textContent=e.target.value.trim()?(id?vidLabel(id):'Lien non reconnu'):''}});
+ epl.addEventListener('change',e=>{if(e.target.type!=='file')return;const i=+e.target.closest('.epr').dataset.i;readImg(e.target.files[0],src=>{eps[i].thumb=src;drawEps()},900)});
+ epl.addEventListener('click',e=>{const r=e.target.closest('.epr');if(!r)return;const i=+r.dataset.i,m=e.target.closest('[data-m]');
+  if(m){move(eps,i,i+ +m.dataset.m);drawEps()}if(e.target.closest('[data-x]')){eps.splice(i,1);drawEps()}});
+ $('#ep-add').addEventListener('click',()=>{eps.push({title:'',vimeo:'',thumb:'',duration:''});drawEps();epl.querySelector('.epr:last-child input[data-k=title]')?.focus()});
+ const ser=$('#e-ser'),sync=()=>{$('#serbox').hidden=!ser.checked;$('#vfield').hidden=ser.checked;if(ser.checked&&!eps.length){eps.push({title:'',vimeo:'',thumb:'',duration:''});}drawEps()};ser.addEventListener('change',sync);sync();
+ const cs=$('#e-c'),sf=$('#secf');const sec=()=>sf.style.visibility=cs.value==='ads'?'visible':'hidden';cs.addEventListener('change',sec);sec();
+ $('#e-ok').addEventListener('click',()=>{
+  const t=$('#e-t').value.trim();if(!t){$('#e-t').focus();return toast('Le titre est obligatoire')}
+  const isSer=$('#e-ser').checked;
+  if(!isSer&&vi.value.trim()&&!vimeoId(vi.value))return toast('Le lien vidéo n\'est pas reconnu');
+  if(isSer&&[...epl.querySelectorAll('input[data-k=vimeo]')].some(x=>x.value.trim()&&!vimeoId(x.value)))return toast('Un lien vidéo d\'épisode n\'est pas reconnu');
+  const o=isNew?{}:p;
+  Object.assign(o,{title:t,sub:$('#e-s').value.trim(),credits:$('#e-cr').value.trim(),vimeo:vimeoId(vi.value),cat:cs.value,thumb});
+  if(isSer)o.episodes=eps.map(e=>({...e,title:e.title.trim()}));else delete o.episodes;
+  if(cs.value==='ads')o.section=$('#e-x').value;else delete o.section;
+  if(isNew){let s=slugify(t),k=2;while(D.projects.some(x=>x.slug===s))s=slugify(t)+'-'+k++;o.slug=s;
+   const lastIdx=D.projects.map(x=>x.cat).lastIndexOf(o.cat);D.projects.splice(lastIdx+1||D.projects.length,0,o)}
+  const H=D.home.portfolio,on=$('#e-h').checked,inH=H.includes(o.slug);if(on&&!inH)H.push(o.slug);if(!on&&inH)H.splice(H.indexOf(o.slug),1);
+  log(isNew?`Film ajouté : ${t}`:`Film modifié : ${t}`);view=o.cat;q='';closeDr();render();toast(isNew?'Film ajouté':'Modifications enregistrées');
+ });
+ $('#e-del')?.addEventListener('click',()=>confirmMd(`Supprimer « ${p.title} » ?`,'Le film disparaîtra du site à la prochaine publication. Sa vidéo reste sur Vimeo.','Supprimer',()=>{
+  D.projects.splice(D.projects.indexOf(p),1);const H=D.home.portfolio;if(H.includes(p.slug))H.splice(H.indexOf(p.slug),1);log(`Film supprimé : ${p.title}`);closeDr();render();toast('Film supprimé')}));
+};
+
+const editGallery=g=>{
+ const isNew=!g;const imgs=g?[...g.images]:[];let cover=g?g.cover:'';
+ openDr(isNew?'Nouvelle galerie':'Galerie '+g.title,`
+  <div class="two"><div class="f"><label for="g-t">Nom</label><input type="text" id="g-t" value="${esc(g?g.title:'')}"></div>
+  <div class="f"><label>Couverture</label><div class="drop" id="gc" style="aspect-ratio:16/9">${cover?`<img src="${esc(cover)}" alt=""><span class="chg">Changer</span>`:'Choisir'}<input type="file" accept="image/*" aria-label="Choisir la couverture"></div></div></div>
+  <div class="f"><label>Images <span id="gn" style="color:var(--mut)"></span></label><div class="gal" id="gl"></div><div class="hint">Vous pouvez en sélectionner plusieurs d'un coup.</div></div>`,
+  `${isNew?'<span></span>':'<button class="btn dang" id="g-del">Supprimer</button>'}<div style="display:flex;gap:10px"><button class="btn" data-close>Annuler</button><button class="btn pri" id="g-ok">${isNew?'Créer':'Enregistrer'}</button></div>`);
+ const setCover=src=>{cover=src;fillDrop($('#gc'),src,setCover)};wireDrop($('#gc'),setCover);
+ const draw=()=>{$('#gn').textContent=`(${imgs.length})`;$('#gl').innerHTML=imgs.map((s,i)=>`<div class="gi"><img src="${esc(s)}" alt=""><span class="n">${i+1}</span><div class="ga"><button data-m="-1" data-i="${i}" aria-label="Avancer"${i===0?' disabled':''}>${IC.lt}</button><button data-r="${i}" aria-label="Retirer l'image ${i+1}">${IC.del}</button><button data-m="1" data-i="${i}" aria-label="Reculer"${i===imgs.length-1?' disabled':''}>${IC.rt}</button></div></div>`).join('')+`<label class="addimg">+ Ajouter des images<input type="file" accept="image/*" multiple></label>`;
+  $('#gl .addimg input').addEventListener('change',e=>{const fs=[...e.target.files];let left=fs.length;fs.forEach(f=>readImg(f,src=>{imgs.push(src);if(--left===0)draw()}))})};
+ $('#gl').addEventListener('click',e=>{const m=e.target.closest('[data-m]'),r=e.target.closest('[data-r]');if(m){const i=+m.dataset.i;move(imgs,i,i+ +m.dataset.m);draw()}if(r){imgs.splice(+r.dataset.r,1);draw()}});
+ draw();
+ $('#g-ok').addEventListener('click',()=>{const t=$('#g-t').value.trim().toUpperCase();if(!t){$('#g-t').focus();return toast('Le nom est obligatoire')}
+  if(isNew){let s=slugify(t);D.galleries.push({slug:s,title:t,cover,images:imgs})}else Object.assign(g,{title:t,cover,images:imgs});
+  log(isNew?`Galerie créée : ${t}`:`Galerie modifiée : ${t}`);closeDr();render();toast('Galerie enregistrée')});
+ $('#g-del')?.addEventListener('click',()=>confirmMd(`Supprimer la galerie « ${g.title} » ?`,`Ses ${g.images.length} images seront retirées du site à la prochaine publication.`,'Supprimer',()=>{D.galleries.splice(D.galleries.indexOf(g),1);log(`Galerie supprimée : ${g.title}`);closeDr();render()}));
+};
+
+const pickHome=()=>{
+ const H=D.home.portfolio;
+ openDr('Films de l\'accueil',`<p style="margin:0 0 12px;color:var(--mut);font-size:14px">Cochez les films à montrer. Les nouveaux s'ajoutent en fin de liste.</p><div class="pick">${D.projects.map(p=>`<label><input type="checkbox" value="${esc(p.slug)}"${H.includes(p.slug)?' checked':''}>${p.thumb?`<img src="${esc(p.thumb)}" alt="">`:'<span class="ph"></span>'}<span>${esc(p.title)}<br><small style="color:var(--mut)">${esc(CATS.find(c=>c[0]===p.cat)[1])}</small></span></label>`).join('')}</div>`,
+  `<span id="pc" style="align-self:center;color:var(--mut);font-size:14px"></span><div style="display:flex;gap:10px"><button class="btn" data-close>Annuler</button><button class="btn pri" id="pk">Valider</button></div>`);
+ const cnt=()=>$('#pc').textContent=$('#drb').querySelectorAll('input:checked').length+' sélectionné(s)';$('#drb').addEventListener('change',cnt);cnt();
+ $('#pk').addEventListener('click',()=>{const sel=[...$('#drb').querySelectorAll('input:checked')].map(i=>i.value);const keep=H.filter(s=>sel.includes(s));sel.forEach(s=>{if(!keep.includes(s))keep.push(s)});D.home.portfolio=keep;log('Sélection de l\'accueil modifiée');closeDr();render()});
+};
+
+// ---------- modal
+const md=$('#md');let mdBack;
+const closeMd=()=>{md.classList.remove('on');mdBack?.focus()};
+const confirmMd=(title,text,okLabel,ok)=>{mdBack=document.activeElement;$('#mdb').innerHTML=`<h3>${esc(title)}</h3><p>${esc(text)}</p><div class="ft"><button class="btn" id="m-no">Annuler</button><button class="btn dang" id="m-ok">${esc(okLabel)}</button></div>`;md.classList.add('on');$('#m-no').focus();$('#m-no').onclick=closeMd;$('#m-ok').onclick=()=>{closeMd();ok()}};
+md.addEventListener('click',e=>{if(e.target===md)closeMd()});
+$('#pub').addEventListener('click',()=>{mdBack=$('#pub');
+ $('#mdb').innerHTML=`<h3>Publier ${saved.length} modification${saved.length>1?'s':''}</h3><ul>${saved.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>
+ <p>Dans la version finale, ce bouton enregistre vos changements et le site en ligne se met à jour tout seul en une à deux minutes.</p><p style="color:var(--mut);font-size:14px">Ici, c'est une maquette : rien n'est envoyé sur le site en ligne.</p>
+ <p style="color:var(--mut);font-size:14px">En attendant, vos modifications sont gardées dans ce navigateur, et vous pouvez les copier pour me les envoyer.</p><div class="ft"><button class="btn" id="m-no">Fermer</button><button class="btn pri" id="m-ok">Copier mes modifications</button></div>`;
+ md.classList.add('on');$('#m-ok').focus();$('#m-no').onclick=closeMd;$('#m-ok').onclick=()=>{const txt=JSON.stringify(D,null,1);const done=()=>{closeMd();toast('Copié : collez-le dans la conversation avec Claude')};
+ (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(done).catch(()=>{$('#mdb').innerHTML=`<h3>Copiez ce texte</h3><p style="font-size:14px;color:var(--mut)">La copie automatique est bloquée ici : sélectionnez tout et copiez.</p><textarea style="width:100%;height:220px;background:#0b0b0b;border:1px solid #333;border-radius:8px;font:12px monospace;color:#ddd" readonly>${esc(txt)}</textarea><div class="ft"><button class="btn" id="m-no">Fermer</button></div>`;$('#m-no').onclick=closeMd;$('#mdb textarea').select()})}});
+const banner=html=>{document.querySelector('.draft')?.remove();const b=document.createElement('div');b.className='draft';b.innerHTML=html;document.querySelector('.top').after(b);return b};
+const when=at=>{const d=new Date(at);return d.toLocaleDateString('fr-FR')+' à '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})};
+$('#sav').addEventListener('click',()=>{if(saveAll()!==false)document.querySelector('.draft.rec')?.remove()});
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='s'){e.preventDefault();saveAll()}});
+$('#see').addEventListener('click',e=>{if(!pending.length)return;e.preventDefault();mdBack=$('#see');
+ $('#mdb').innerHTML=`<h3>${pending.length} modification${pending.length>1?'s':''} non sauvegardée${pending.length>1?'s':''}</h3><p>Le site affiche la dernière version sauvegardée. Sauvegarder maintenant pour voir vos changements ?</p><div class="ft"><button class="btn" id="m-no">Annuler</button><a class="btn" href="index.html">Voir sans sauvegarder</a><button class="btn pri" id="m-ok">Sauvegarder et voir</button></div>`;
+ md.classList.add('on');$('#m-ok').focus();$('#m-no').onclick=closeMd;$('#m-ok').onclick=()=>{if(saveAll()!==false)location.href='index.html'}});
+addEventListener('beforeunload',e=>{if(pending.length){e.preventDefault();e.returnValue=''}});
+fetch('data/site.json').then(r=>r.json()).then(d=>{
+ const get=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+ const dr=get(KEY),rc=get(RKEY);
+ const fill=x=>{const b=Object.fromEntries(d.projects.map(p=>[p.slug,p]));x.projects.forEach(p=>{const q=b[p.slug];if(!q)return;if(!p.vimeo&&q.vimeo)p.vimeo=q.vimeo;if(!p.episodes&&q.episodes)p.episodes=q.episodes.map(e=>({...e}))});return x};
+ D=dr&&dr.D?fill(dr.D):d;saved=dr&&dr.changes||[];if(rc&&rc.D)fill(rc.D);
+ if(rc&&rc.D&&rc.pending&&rc.pending.length){D=rc.D;pending=rc.pending;
+  const b=banner(`<span>${pending.length} modification${pending.length>1?'s':''} non sauvegardée${pending.length>1?'s':''} retrouvée${pending.length>1?'s':''} (${when(rc.at)}).</span><span style="display:flex;gap:8px"><button class="btn sm" id="r-drop">Les abandonner</button><button class="btn sm pri" id="r-keep">Sauvegarder</button></span>`);b.classList.add('rec');
+  $('#r-keep').onclick=()=>{if(saveAll()!==false)b.remove()};
+  $('#r-drop').onclick=()=>confirmMd('Abandonner ces modifications ?','Vous revenez à la dernière version sauvegardée.','Abandonner',()=>{try{localStorage.removeItem(RKEY)}catch(e){}location.reload()});
+ }else if(saved.length){const b=banner(`<span>Version sauvegardée du ${when(dr.at)}, ${saved.length} modification${saved.length>1?'s':''} en attente de publication.</span><button class="btn sm" id="d-reset">Tout effacer</button>`);
+  $('#d-reset').onclick=()=>confirmMd('Tout effacer ?','Toutes vos modifications non publiées, sauvegardées ou non, seront perdues.','Effacer',()=>{try{localStorage.removeItem(KEY);localStorage.removeItem(RKEY)}catch(e){}location.reload()})}
+ setCnt();render()}).catch(()=>{$('#main').innerHTML='<div class="empty">Impossible de charger les données du site.</div>'});
+}
+</script>
+</body>
+</html>

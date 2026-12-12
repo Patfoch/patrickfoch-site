@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patrick Foch, maquette</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Playfair+Display:wght@400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: elegant, cinematic, quiet. IDEA: the existing Wix site, rebuilt faithfully.
+   PICTURE: full-bleed film still in the hero. COLOUR and TYPE: black, warm gold, white; Playfair for the tagline, Jost for titles and body.
+   LAYOUT: same section order as the live site, fluid from 360px to wide screens. */
+:root{color-scheme:dark;--bg:#000;--ink:#fff;--soft:#cfcfcf;--gold:#a8916b;--card:#3a3a3a;--max:1240px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.55 Jost,"Avenir Next",Avenir,Helvetica,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 max(5vw,16px)}
+.sec{padding-block:clamp(48px,7vw,96px)}
+.h2{text-align:center;margin:0 0 clamp(28px,4vw,48px);font-weight:400;line-height:1.15}
+.h2 b{display:block;color:var(--gold);font-weight:500;font-size:clamp(24px,2.6vw,32px)}
+.h2 span{display:block;font-size:clamp(22px,2.4vw,30px);letter-spacing:.02em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="home">
+
+<div id="hd"></div>
+
+<style>
+.hero{position:relative;height:min(88vh,860px);min-height:440px;overflow:hidden;display:flex;align-items:flex-end}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.1) translateY(-1.5%)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.55))}
+.hero-in{position:relative;z-index:1;width:100%;max-width:1440px;margin:0 auto;padding:0 max(3vw,16px) clamp(28px,6vh,56px);display:flex;align-items:flex-end;justify-content:center;gap:24px;flex-wrap:wrap}
+.hero h1{margin:0;font:400 clamp(30px,6.2vw,80px)/1.02 "Playfair Display",Georgia,serif;color:var(--gold);text-align:center}
+.hero h1 span{display:block;letter-spacing:.2em;font-size:.85em;margin-right:-.2em}
+.cta{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:8px 20px;border:2px solid #8b6a4f;border-radius:999px;background:rgba(0,0,0,.35);color:#e9dccb;text-decoration:none;font-size:16px;transition:background .2s}
+.cta:hover,.cta:focus-visible{background:#8b6a4f;color:#fff}
+.cta svg{width:18px;height:18px}
+@media(min-width:1100px){.cta{position:absolute;right:max(3vw,16px);bottom:clamp(36px,6vh,64px)}}
+</style>
+<section class="hero" id="top">
+ <img src="img/hero.jpg" alt="Montagnes dans les nuages">
+ <div class="hero-in">
+  <h1><span>TELL STORIES</span>THROUGH IMAGES</h1>
+  <a class="cta" href="#contact">Contact me <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 6 9 7 9-7"/></svg></a>
+ </div>
+</section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:clamp(28px,6vw,80px);align-items:start}
+.about img{width:100%;aspect-ratio:1;object-fit:cover}
+.about h2{margin:0;color:var(--gold);font-weight:500;font-size:clamp(24px,2.6vw,32px)}
+.about h3{margin:4px 0 24px;font-weight:400;font-size:clamp(20px,2.4vw,30px);line-height:1.2;letter-spacing:.02em}
+.about p{margin:0 0 20px;letter-spacing:.03em;color:#eee;max-width:66ch}
+@media(max-width:760px){.about{grid-template-columns:1fr}.about img{max-width:360px;margin:0 auto}}
+</style>
+<section class="sec wrap about">
+ <img src="img/portrait.jpg" alt="Portrait de Patrick Foch" loading="lazy">
+ <div>
+  <h2>ABOUT ME</h2>
+  <h3>Director. Filmmaker. Storyteller. Creative director</h3>
+  <p id="bio-en">I am a videos and documentaries director. Most of all, I am a lover of storytelling through imagery. I strive to tell stories by leveraging all the specificities offered by the mediums and formats available to me. Thus, I take just as much pleasure in imagining content for an immersive tunnel or a VR application as I do for a documentary or a music video.</p>
+  <p lang="fr" id="bio-fr">Je suis réalisateur de films de commandes, de clips, de documentaires. Par-dessus tout, je suis passionné par l'image au service de la narration. J'aspire à raconter des histoires en tirant parti des spécificités offertes par les différents formats et médiums qui me sont proposés. Ainsi, je prends autant de plaisir à imaginer un contenu pour un tunnel immersif, un dispositif VR qu'à réaliser un documentaire ou un clip vidéo.</p>
+ </div>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,32px)}
+.card{background:var(--card);border-radius:8px;padding:7px 7px 12px;text-decoration:none;transition:transform .25s,background .25s}
+.card:hover,.card:focus-visible{transform:translateY(-4px);background:#474747}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:2px}
+.card p{margin:12px 2px 0;font:400 15px/1.4 Arial,Helvetica,sans-serif;text-decoration:underline;text-underline-offset:2px}
+.card em{font-weight:700}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+</style>
+<section class="sec wrap" id="portfolio">
+ <h2 class="h2"><b>PORTFOLIO</b><span>Latest projects and news</span></h2>
+ <div class="grid" id="cards"></div>
+</section>
+
+<style>
+.reel{display:block;max-width:760px;margin:0 auto;text-decoration:none}
+.reel img{width:100%;transition:filter .3s}
+.reel:hover img{filter:brightness(1.25)}
+</style>
+<section class="sec wrap">
+ <h2 class="h2"><b>DEMOREEL</b><span>A summary of my work</span></h2>
+ <a class="reel" href="project.html#demoreel" aria-label="Lire la demoreel"><img src="img/demoreel.jpg" alt="Demoreel, danseuse sous l'eau" loading="lazy"></a>
+</section>
+
+<style>
+.do{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;text-align:center}
+.do a{text-decoration:none;display:block;padding:8px}
+.do svg{width:clamp(72px,8vw,112px);height:auto;margin:0 auto 12px;stroke:var(--gold);fill:none;stroke-width:3.2;stroke-linejoin:round;transition:transform .25s}
+.do a:hover svg{transform:scale(1.06)}
+.do b{display:block;color:var(--gold);font-weight:500;font-size:clamp(20px,2vw,28px);text-decoration:underline;text-underline-offset:4px}
+.do span{display:block;margin-top:6px;font-size:17px;letter-spacing:.03em;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:860px){.do{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}}
+.band{width:100%;height:clamp(220px,34vw,480px);object-fit:cover}
+</style>
+<section class="sec wrap">
+ <h2 class="h2"><b>WHAT I DO</b><span>My passion, my job</span></h2>
+ <div class="do">
+  <a href="shorts.html"><svg viewBox="0 0 100 100"><path d="M14 46h72v38a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4Z"/><path d="m12 38 68-18 3 11-68 18Z"/><path d="M14 58h72M30 46l10 12M52 46l10 12M30 33l12 6M52 27l12 6"/></svg><b>SHORTS</b><span>Independent projects, a desire for images or stories</span></a>
+  <a href="documentaries.html"><svg viewBox="0 0 100 100"><circle cx="34" cy="26" r="12"/><circle cx="62" cy="22" r="16"/><path d="M20 42h50v26H20ZM70 48l16-8v30l-16-8M8 50h8v12H8M45 68 32 92M45 68l13 24M45 68v24M28 52h8M44 52h12"/></svg><b>DOCUMENTARIES</b><span>Encounters, people, moments of life</span></a>
+  <a href="ads-corporate-events.html"><svg viewBox="0 0 100 100"><rect x="12" y="14" width="76" height="54"/><path d="m42 28 22 13-22 13Z"/><path d="M12 80h32M58 80h30"/><circle cx="51" cy="80" r="6"/></svg><b>ADS &amp; CORPORATE</b><span>Thinking and creating communication for others</span></a>
+  <a href="ai-gallery.html"><svg viewBox="0 0 100 100"><path d="M48 14c-8-6-22-2-24 8-10 2-14 14-8 22-6 8-2 20 8 22 0 12 14 18 24 12ZM52 14c8-6 22-2 24 8 10 2 14 14 8 22 6 8 2 20-8 22 0 12-14 18-24 12Z"/><path d="M50 14v64M24 30c6 0 10 4 10 10M76 30c-6 0-10 4-10 10M22 56c6-2 12 2 14 8M78 56c-6-2-12 2-14 8"/></svg><b>AI GALLERY</b><span>New tools for new images</span></a>
+ </div>
+</section>
+<img class="band" src="img/band.jpg" alt="Tournage, danseuse et comédien sur un plateau" loading="lazy">
+
+<style>
+.awards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,40px) clamp(12px,3vw,48px);max-width:880px;margin:0 auto}
+.laurel{position:relative;aspect-ratio:1;display:grid;place-items:center;text-align:center}
+.laurel svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.laurel p{position:relative;margin:0;padding:0 24%;font-size:clamp(10px,1.25vw,14px);line-height:1.2;overflow-wrap:anywhere}
+.laurel b{display:block;font-weight:500;font-size:1.1em}
+@media(max-width:640px){.awards{grid-template-columns:repeat(2,minmax(0,1fr));max-width:400px}.laurel p{font-size:14px}}
+</style>
+<section class="sec wrap">
+ <h2 class="h2"><b>AWARDS</b><span>Distinctions and Nominations</span></h2>
+ <div class="awards">
+  <div class="laurel"><p><b>XV pour un sommet</b>Festival Partances</p></div>
+  <div class="laurel"><p><b>Sous le plus beau ciel du monde</b>Fubiz</p></div>
+  <div class="laurel"><p><b>Equilibrium</b>National Geographic</p></div>
+  <div class="laurel"><p><b>Axis Mundi</b>Screendance Film festival</p></div>
+  <div class="laurel"><p><b>Airbus tunnel</b>Dauphin d'argent Cannes Corporate</p></div>
+  <div class="laurel"><p><b>Record à cœur</b>What a trip !</p></div>
+  <div class="laurel"><p><b>Masterstroke</b>Sportel</p></div>
+  <div class="laurel"><p><b>Elles's imagine'nt</b>WAMMF Film festival</p></div>
+ </div>
+ <svg width="0" height="0" style="position:absolute"><defs><symbol id="lf" viewBox="0 0 200 200"><g id="br" fill="#a8916b"></g><use href="#br" transform="translate(200 0) scale(-1 1)"/></symbol></defs></svg>
+</section>
+
+<div id="ft"></div>
+
+<script src="js/layout.js"></script>
+<script>
+{
+loadSite().then(d=>{
+ const bySlug=Object.fromEntries(d.projects.map(p=>[p.slug,p]));
+ document.getElementById('cards').innerHTML=d.home.portfolio.map(k=>bySlug[k]).filter(Boolean).map(p=>`<a class="card" href="project.html#${esc(p.slug)}">${p.thumb?`<img src="${esc(p.thumb)}" alt="" loading="lazy">`:''}<p><em>"${esc(p.title)}"</em>${p.sub?'<br>'+esc(p.sub):''}${p.credits&&p.credits.length<60?'<br>'+esc(p.credits):''}</p></a>`).join('');
+ if(d.texts){document.getElementById('bio-en').textContent=d.texts.bio_en;document.getElementById('bio-fr').textContent=d.texts.bio_fr}
+});
+
+// laurel branch: leaves along an arc
+let leaves='';const R=80,C=100,deg=Math.PI/180,f=v=>v.toFixed(1);
+const leaf=(a,rad,tilt,sz)=>{const x=C+rad*Math.cos(a),y=C-rad*Math.sin(a),sx=Math.sin(a),sy=Math.cos(a);
+ const rot=Math.atan2(sx,-sy)/deg+tilt;return `<ellipse cx="${f(x)}" cy="${f(y)}" rx="${sz*.42}" ry="${sz}" transform="rotate(${f(rot)} ${f(x)} ${f(y)})"/>`};
+for(let i=0;i<9;i++){const a=(252-i*13.5)*deg,s=13-i*.5;
+ leaves+=leaf(a,R+7,-28,s)+leaf(a-6*deg,R-7,28,s-1)}
+const p0=[C+R*Math.cos(256*deg),C-R*Math.sin(256*deg)],p1=[C+R*Math.cos(140*deg),C-R*Math.sin(140*deg)];
+leaves+=`<path d="M${f(p0[0])} ${f(p0[1])}A${R} ${R} 0 0 1 ${f(p1[0])} ${f(p1[1])}" fill="none" stroke="#a8916b" stroke-width="2.5"/>`;
+document.getElementById('br').innerHTML=leaves;
+document.querySelectorAll('.laurel').forEach(l=>l.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 200 200" aria-hidden="true"><use href="#lf"/></svg>'));
+
+}
+</script>
+</body>
+</html>

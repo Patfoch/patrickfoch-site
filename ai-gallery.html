@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI GALLERY | Patrick Foch</title>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.aiw{max-width:760px;margin:0 auto}
+.feat{position:relative;display:block;aspect-ratio:16/9;border:1px solid #777;overflow:hidden;margin-bottom:clamp(28px,4vw,40px)}
+.feat img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.feat:hover img{transform:scale(1.03)}
+.feat span{position:absolute;inset:0;margin:auto;width:56px;height:56px;border:2px solid #fff;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.35)}
+.feat svg{width:22px;margin-left:4px}
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.4vw,32px)}
+.cat{position:relative;display:block;aspect-ratio:16/9;border:1px solid #666;overflow:hidden;text-decoration:none}
+.cat img{width:100%;height:100%;object-fit:cover;transition:transform .5s,filter .3s}
+.cat:hover img{transform:scale(1.04);filter:brightness(.85)}
+.cat b{position:absolute;right:10px;bottom:6px;font:700 clamp(18px,2.2vw,26px)/1 "Arial Narrow",Arial,sans-serif;letter-spacing:.02em;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.cat .ph{position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,#2a251d,#0b0b0b 70%)}
+@media(max-width:520px){.cats{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="ai">
+<div id="hd"></div>
+<main class="wrap aiw">
+ <div class="ptitle"><h1>AI GALLERY</h1><p>Because tools change, because emerging new technologies allow me to bring to life the images that I have in my mind.</p></div>
+ <a class="feat" href="project.html#demo-ia-2026" aria-label="Lire Demo IA 2026"><img src="img/t/demo-ia-2026-wide.jpg" alt="Demo IA 2026"><span><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 4l14 8-14 8Z"/></svg></span></a>
+ <div class="cats" id="g"></div>
+</main>
+<div id="ft"></div>
+<script src="js/layout.js"></script>
+<script>
+{
+loadSite().then(d=>{
+  document.getElementById('g').innerHTML=d.galleries.map(g=>`<a class="cat" href="gallery.html#${esc(g.slug)}">${g.cover?`<img src="${esc(g.cover)}" alt="" loading="lazy">`:'<span class="ph"></span>'}<b>${esc(g.title)}</b></a>`).join('');
+});
+}
+</script>
+</body>
+</html>

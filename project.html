@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projet | Patrick Foch</title>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.player{position:relative;aspect-ratio:16/9;background:#111;overflow:hidden;margin-top:clamp(16px,2vw,28px)}
+.player img,.player iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.player .play{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.25);border:0;cursor:pointer;color:#fff}
+.player .play span{display:grid;place-items:center;width:clamp(64px,8vw,96px);aspect-ratio:1;border:2px solid #fff;border-radius:50%;background:rgba(0,0,0,.35);transition:transform .25s,background .25s}
+.player .play:hover span{transform:scale(1.08);background:rgba(168,145,107,.6)}
+.player .play svg{width:38%;margin-left:8%}
+.player .msg{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:rgba(0,0,0,.8);padding:8px 14px;font-size:14px;border-radius:4px;opacity:0;transition:opacity .3s;text-align:center;width:max-content;max-width:90%}
+.player .msg.on{opacity:1}
+.player a.play{text-decoration:none}
+.home{position:absolute;top:14px;right:14px;z-index:2;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.6);border:1px solid #888}
+.home svg{width:22px;height:22px}
+.info{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:start;padding-block:clamp(20px,3vw,36px) clamp(40px,6vw,72px)}
+.info h1{margin:0;color:var(--gold);font-weight:500;font-size:clamp(26px,3vw,36px);line-height:1.1}
+.info .sub{margin:6px 0 0;font-size:clamp(17px,1.6vw,20px);font-weight:400}
+.info .cred{margin:14px 0 0;color:var(--soft);max-width:70ch;font-size:15px}
+.pn{display:flex;gap:10px;flex-wrap:wrap}
+.pn a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid #555;border-radius:999px;text-decoration:none;font-size:14px;transition:border-color .2s,color .2s}
+.pn a:hover{border-color:var(--gold);color:var(--gold)}
+@media(max-width:700px){.info{grid-template-columns:1fr}}
+.info .ep{display:block;margin-top:4px;color:#fff;font-weight:400;font-size:clamp(17px,1.6vw,20px)}
+.info .ep b{color:var(--gold);font-weight:500}
+.eps{margin-top:clamp(18px,2.4vw,28px)}
+.eph{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.eph h2{margin:0;font-weight:500;font-size:clamp(18px,1.8vw,22px);letter-spacing:.04em}
+.eph h2 small{color:var(--soft);font-weight:300;font-size:.8em;margin-left:8px}
+.arr{display:flex;gap:8px}
+.arr button{width:44px;height:44px;border-radius:50%;border:1px solid #555;background:none;color:#fff;cursor:pointer;font-size:20px;transition:border-color .2s}
+.arr button:hover{border-color:var(--gold)}
+.arr button[disabled]{opacity:.3;cursor:default}
+.strip{position:relative;display:flex;gap:clamp(10px,1.4vw,16px);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin;scrollbar-color:#444 transparent}
+.strip a{flex:0 0 clamp(200px,24%,280px);scroll-snap-align:start;text-decoration:none;min-width:0}
+.strip .im{position:relative;aspect-ratio:16/9;overflow:hidden;background:radial-gradient(circle at 30% 20%,#2a251d,#0b0b0b 70%);outline:2px solid transparent;outline-offset:-2px;transition:outline-color .2s}
+.strip img{width:100%;height:100%;object-fit:cover;filter:brightness(.7);transition:filter .3s,transform .5s}
+.strip a:hover img{filter:brightness(.95);transform:scale(1.03)}
+.strip .n{position:absolute;left:10px;bottom:6px;font:500 clamp(28px,3vw,40px)/1 Jost,sans-serif;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+.strip .now{position:absolute;top:8px;left:8px;background:var(--gold);color:#111;font-size:12px;font-weight:500;padding:2px 8px;border-radius:3px}
+.strip a[aria-current] .im{outline-color:var(--gold)}
+.strip a[aria-current] img{filter:brightness(1)}
+.strip p{margin:8px 2px 0;font-size:15px;line-height:1.3}
+.strip p span{display:block;color:var(--soft);font-size:13px}
+</style>
+</head>
+<body data-page="">
+<div id="hd"></div>
+<main class="wrap">
+ <div class="player" id="pl"></div>
+ <section class="eps" id="eps" hidden aria-label="Épisodes"></section>
+ <div class="info">
+  <div><h1 id="t"></h1><p class="sub" id="s"></p><p class="cred" id="c"></p></div>
+  <div class="pn" id="pn"></div>
+ </div>
+</main>
+<div id="ft"></div>
+<script src="js/layout.js"></script>
+<script>
+{
+const NAVMAP={shorts:'shorts',documentaries:'documentaries',ads:'ads',news:'home'};
+let data;
+const playIcon='<span><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 4l14 8-14 8Z"/></svg></span>';
+// route: #slug or #slug-epN (plain #name only, see artifact rules)
+const route=()=>{const h=decodeURIComponent(location.hash.slice(1));
+  let p=data.projects.find(x=>x.slug===h),n=1;
+  if(!p){const m=h.match(/^(.*)-ep(\d+)$/);if(m){p=data.projects.find(x=>x.slug===m[1]);n=+m[2]}}
+  return{p:p||data.projects[0],n};};
+// video ref: digits = Vimeo, 'yt:ID' = YouTube
+const playerHTML=(ref,thumb,title)=>{
+  const yt=ref&&ref.startsWith('yt:'),id=yt?ref.slice(3):ref,name=yt?'YouTube':'Vimeo';
+  if(ref&&window.PREVIEW)return (thumb?`<img src="${esc(thumb)}" alt="">`:'')+`<a class="play" href="${yt?'https://youtu.be/':'https://vimeo.com/'}${encodeURIComponent(id)}" target="_blank" rel="noopener" aria-label="Lire sur ${name}">${playIcon}</a><div class="msg on">Maquette : la vidéo s'ouvre sur ${name}. Sur le vrai site, elle se lit ici.</div>`;
+  if(yt)return `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?rel=0&modestbranding=1" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen title="${esc(title)}"></iframe>`;
+  if(ref)return `<iframe src="https://player.vimeo.com/video/${encodeURIComponent(id)}?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="${esc(title)}"></iframe>`;
+  return (thumb?`<img src="${esc(thumb)}" alt="">`:'')+`<button class="play" aria-label="Lire la vidéo">${playIcon}</button><div class="msg" role="status">Lien vidéo à ajouter dans le back office.</div>`;
+};
+const render=()=>{
+  const {p,n}=route();
+  const cat=data.categories.find(c=>c.id===p.cat);
+  const eps=p.episodes||[],isSeries=eps.length>0,k=Math.min(Math.max(n,1),eps.length||1),ep=eps[k-1];
+  document.title=p.title+(isSeries?` · épisode ${k}`:'')+' | Patrick Foch';
+  document.querySelectorAll('#menu a[aria-current]').forEach(a=>a.removeAttribute('aria-current'));
+  const navA=document.querySelector(`#menu a[href="${cat.page.split('#')[0]}"]`);if(navA)navA.setAttribute('aria-current','page');
+  document.getElementById('t').innerHTML=esc(p.title)+(isSeries?`<span class="ep"><b>Épisode ${k}</b>${ep.title?' · '+esc(ep.title):''}</span>`:'');
+  document.getElementById('s').textContent=p.sub||'';
+  document.getElementById('c').textContent=p.credits||'';
+  const pl=document.getElementById('pl');
+  const home=`<a class="home" href="${esc(cat.page)}" aria-label="Retour à ${esc(cat.title)}"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M3 11 12 3l9 8M5 9.5V21h14V9.5"/></svg></a>`;
+  pl.innerHTML=home+(isSeries?playerHTML(ep.vimeo,ep.thumb||p.thumb,p.title+' épisode '+k):playerHTML(p.vimeo,p.thumb,p.title));
+  const pb=pl.querySelector('button.play');if(pb)pb.addEventListener('click',()=>{const m=pl.querySelector('.msg');m.classList.add('on');setTimeout(()=>m.classList.remove('on'),2600)});
+  const box=document.getElementById('eps');box.hidden=!isSeries;
+  if(isSeries){
+    box.innerHTML=`<div class="eph"><h2>ÉPISODES<small>${eps.length}</small></h2><div class="arr"><button data-d="-1" aria-label="Défiler vers la gauche">‹</button><button data-d="1" aria-label="Défiler vers la droite">›</button></div></div>
+    <div class="strip">${eps.map((e,i)=>`<a href="project.html#${esc(p.slug)}-ep${i+1}"${i+1===k?' aria-current="true"':''}><div class="im">${(e.thumb||p.thumb)?`<img src="${esc(e.thumb||p.thumb)}" alt="" loading="lazy">`:''}<span class="n">${i+1}</span>${i+1===k?'<span class="now">En cours</span>':''}</div><p>${esc(e.title||'Épisode '+(i+1))}${e.duration?`<span>${esc(e.duration)}</span>`:''}</p></a>`).join('')}</div>`;
+    const st=box.querySelector('.strip');
+    box.querySelectorAll('.arr button').forEach(b=>b.addEventListener('click',()=>st.scrollBy({left:+b.dataset.d*st.clientWidth*.8,behavior:'smooth'})));
+    const cur=st.querySelector('[aria-current]');if(cur)st.scrollLeft=Math.max(0,cur.offsetLeft-(st.clientWidth-cur.offsetWidth)/2);
+    const fits=st.scrollWidth<=st.clientWidth+2;box.querySelector('.arr').style.visibility=fits?'hidden':'';
+  }
+  const list=data.projects.filter(x=>x.cat===p.cat),i=list.indexOf(p);
+  const prev=list[(i-1+list.length)%list.length],next=list[(i+1)%list.length];
+  let nav='';
+  if(isSeries){
+    if(k>1)nav+=`<a href="project.html#${esc(p.slug)}-ep${k-1}">← Épisode ${k-1}</a>`;
+    if(k<eps.length)nav+=`<a href="project.html#${esc(p.slug)}-ep${k+1}">Épisode ${k+1} →</a>`;
+    else if(list.length>1)nav+=`<a href="project.html#${esc(next.slug)}">${esc(next.title)} →</a>`;
+  }else if(list.length>1)nav=`<a href="project.html#${esc(prev.slug)}">← ${esc(prev.title)}</a><a href="project.html#${esc(next.slug)}">${esc(next.title)} →</a>`;
+  document.getElementById('pn').innerHTML=nav;
+  window.scrollTo(0,0);
+};
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;const a=[...document.querySelectorAll('#pn a')];if(e.key==='ArrowRight'&&a.length)location.href=a[a.length-1].href;if(e.key==='ArrowLeft'&&a.length>1)location.href=a[0].href});
+loadSite().then(d=>{data=d;render();window.addEventListener('hashchange',render)});
+}
+</script>
+</body>
+</html>

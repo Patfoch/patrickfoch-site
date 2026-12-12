@@ -1,0 +1,87 @@
+/* Shared styles for every page: tokens, header, footer, cards, thumbnails */
+:root{color-scheme:dark;--bg:#000;--ink:#fff;--soft:#cfcfcf;--gold:#a8916b;--card:#3a3a3a;--max:1240px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.55 Jost,"Avenir Next",Avenir,Helvetica,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:var(--max);margin:0 auto;padding-inline:max(5vw,16px)}
+.sec{padding-block:clamp(48px,7vw,96px)}
+.h2{text-align:center;margin:0 0 clamp(28px,4vw,48px);font-weight:400;line-height:1.15}
+.h2 b{display:block;color:var(--gold);font-weight:500;font-size:clamp(24px,2.6vw,32px)}
+.h2 span{display:block;font-size:clamp(22px,2.4vw,30px);letter-spacing:.02em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* banner */
+.note{background:#1a1712;color:#d8c7a6;font-size:13px;text-align:center;padding:6px 12px}
+
+/* header */
+header.site{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.92);backdrop-filter:blur(6px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px;max-width:1440px;margin:0 auto;padding:0 max(3vw,16px)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--gold);font-size:13px;letter-spacing:.04em}
+.brand svg{width:38px;height:38px;flex:none}
+#menu ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+#menu a{display:block;padding:6px 12px;text-decoration:none;font:300 14px/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif;color:#bdbdbd;letter-spacing:.02em;transition:color .2s}
+#menu a:hover,#menu a:focus-visible{color:#fff}
+#menu a[aria-current]{background:#ece8e1;color:#222}
+.sub{position:relative}
+.sub ul{display:none!important;position:absolute;top:100%;left:0;flex-direction:column;background:#111;padding:6px 0!important;min-width:170px;gap:0!important}
+.sub:hover ul,.sub:focus-within ul{display:flex!important}
+.burger{display:none;width:44px;height:44px;border:0;background:none;color:#fff;cursor:pointer}
+.burger svg{width:26px;height:26px}
+@media(max-width:1180px){
+ #menu a{font-size:13px;padding:6px 8px}
+ #menu ul{gap:0}
+}
+@media(max-width:1000px){.brand span.bt{display:none}#menu a{font-size:12px;padding:6px 7px;letter-spacing:0}}
+@media(max-width:760px){
+ .brand span.bt{display:inline}
+ .burger{display:block}
+ #menu{position:fixed;inset:72px 0 auto 0;background:#000;border-top:1px solid #222;max-height:0;overflow:hidden;transition:max-height .35s}
+ #menu.open{max-height:90vh;overflow:auto}
+ #menu>ul{flex-direction:column;padding:12px max(5vw,16px) 24px}
+ #menu a{font-size:17px;padding:12px 4px}
+ #menu a[aria-current]{background:none;color:var(--gold)}
+ .sub ul{display:flex!important;position:static;background:none;padding:0 0 0 16px!important;min-width:0}
+ .sub ul a{font-size:15px!important;padding:8px 4px!important}
+}
+
+/* page title block for inner pages */
+.ptitle{padding-block:clamp(28px,4vw,48px) clamp(20px,3vw,36px)}
+.ptitle h1{margin:0;color:var(--gold);font-weight:500;font-size:clamp(28px,3vw,36px);line-height:1.1}
+.ptitle p{margin:8px 0 0;max-width:52ch;font-size:clamp(16px,1.4vw,19px);font-weight:400}
+.stitle{margin:clamp(32px,4vw,48px) 0 18px;color:var(--gold);font-weight:500;font-size:clamp(20px,2vw,26px)}
+
+/* thumbnail grid for category pages: image only, title on hover / below on touch */
+.tgrid{--g:clamp(12px,1.6vw,22px);display:flex;flex-wrap:wrap;justify-content:center;gap:var(--g)}
+.tgrid>*{flex:0 0 calc((100% - 2*var(--g))/3)}
+.thumb{position:relative;display:block;overflow:hidden;text-decoration:none;background:#151515;aspect-ratio:16/9}
+.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s,filter .3s}
+.thumb .cap{position:absolute;inset:auto 0 0 0;padding:28px 14px 10px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-weight:400;font-size:15px;line-height:1.3;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
+.thumb .ser{position:absolute;top:10px;left:10px;z-index:1;background:rgba(0,0,0,.72);border:1px solid var(--gold);color:#e9dcc4;font-size:12px;letter-spacing:.03em;padding:3px 9px;border-radius:3px}
+.thumb:hover img,.thumb:focus-visible img{transform:scale(1.04);filter:brightness(.8)}
+.thumb:hover .cap,.thumb:focus-visible .cap{opacity:1;transform:none}
+.thumb .ph{position:absolute;inset:0;display:grid;place-items:center;padding:16px;text-align:center;background:radial-gradient(circle at 30% 20%,#2a251d,#0b0b0b 70%);color:var(--gold);font-weight:500;font-size:clamp(16px,1.8vw,22px);letter-spacing:.04em}
+.thumb .ph small{display:block;margin-top:6px;color:#8a8070;font-size:12px;font-weight:300;letter-spacing:0}
+@media(max-width:900px){.tgrid>*{flex-basis:calc((100% - var(--g))/2)}}
+@media(max-width:560px){.tgrid>*{flex-basis:100%}}
+
+/* footer */
+.sig{text-align:center;padding-block:clamp(40px,5vw,64px) clamp(32px,5vw,56px)}
+.sig h2{margin:0;font-weight:500;font-size:clamp(26px,2.6vw,32px);letter-spacing:.03em}
+.sig p{margin:6px 0 0;font-size:clamp(18px,2vw,24px);letter-spacing:.05em}
+footer.site{padding-block:clamp(32px,4vw,56px) 24px}
+.cols{display:grid;grid-template-columns:1.3fr .9fr .9fr 1.2fr;gap:32px}
+.cols h3{margin:0 0 14px;color:var(--gold);font-weight:500;font-size:clamp(22px,2.2vw,30px)}
+.cols p{margin:0;font-size:15px;letter-spacing:.03em;color:#eee}
+.cols ul{list-style:none;margin:0;padding:0;font-size:15px}
+.cols li a{display:inline-block;padding:3px 0}
+.soc{display:flex;gap:14px;margin-top:16px}
+.soc a{display:grid;place-items:center;width:36px;height:36px}
+.soc svg{width:30px;height:30px}
+.ig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ig img{width:100%;aspect-ratio:1;object-fit:cover}
+.copy{margin-top:40px;text-align:center;font-size:13px;color:#bbb}
+@media(max-width:900px){.cols{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.cols{grid-template-columns:1fr}}

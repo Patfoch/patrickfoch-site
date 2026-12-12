@@ -1,0 +1,593 @@
+{
+ "categories": [
+  {
+   "id": "shorts",
+   "title": "SHORTS",
+   "page": "shorts.html",
+   "intro": "Short and free programs that I often initiate to fulfill my desires, whether they are narrative, aesthetic, or technical"
+  },
+  {
+   "id": "documentaries",
+   "title": "DOCUMENTARIES",
+   "page": "documentaries.html",
+   "intro": "Films that seek to capture human adventures, intense moments, successes, failures, and all kinds of emotions"
+  },
+  {
+   "id": "ads",
+   "title": "ADS/CORPO/EVENTS",
+   "page": "ads-corporate-events.html",
+   "intro": "Commissioned films that tell the story of a brand, a product, a service, capturing and highlighting a mindset, a policy or an approach.",
+   "sections": [
+    "HIGHLIGHTS",
+    "DEMOREELS",
+    "VEHICLES",
+    "AIRCRAFTS",
+    "VARIOUS",
+    "WEB-SERIES"
+   ]
+  },
+  {
+   "id": "news",
+   "title": "PORTFOLIO",
+   "page": "index.html#portfolio"
+  }
+ ],
+ "projects": [
+  {
+   "slug": "osaka-2025",
+   "cat": "news",
+   "title": "OSAKA 2025 Pavillon France",
+   "sub": "Visite 360° teaser, video director",
+   "credits": "Compagnie Française des Expositions",
+   "thumb": "img/p-osaka.jpg",
+   "vimeo": "1089700223"
+  },
+  {
+   "slug": "worldskills",
+   "cat": "news",
+   "title": "WORLDSKILLS",
+   "sub": "Immersive light tunnel, artistic direction",
+   "credits": "Production: Masterfilms",
+   "thumb": "img/p-worldskills.jpg",
+   "vimeo": "1022493512"
+  },
+  {
+   "slug": "c-comme-cinema",
+   "cat": "news",
+   "title": "C comme CINEMA",
+   "sub": "France 5, jingle conception",
+   "credits": "Production: Motion Palace",
+   "thumb": "img/p-ccinema.jpg",
+   "vimeo": "991456871"
+  },
+  {
+   "slug": "demo-ia-2026",
+   "cat": "news",
+   "title": "DEMO IA 2026",
+   "sub": "AI demoreel",
+   "credits": "",
+   "thumb": "img/p-demoia.jpg",
+   "vimeo": "1185504839"
+  },
+  {
+   "slug": "airbus-paris-airshow-2025",
+   "cat": "news",
+   "title": "Airbus Paris Airshow 2025",
+   "sub": "An amazing angle screen",
+   "credits": "",
+   "thumb": "img/p-airshow.jpg",
+   "vimeo": "1163042227"
+  },
+  {
+   "slug": "demoreel",
+   "cat": "news",
+   "title": "DEMOREEL",
+   "sub": "A summary of my work",
+   "credits": "",
+   "thumb": "img/demoreel.jpg",
+   "vimeo": "396123952"
+  },
+  {
+   "slug": "imagine-dragons",
+   "cat": "shorts",
+   "title": "Nothing Left to Say",
+   "sub": "Imagine Dragons, music video, 82 million views",
+   "credits": "A film by Patrick Foch",
+   "thumb": "img/t/imagine-dragons.jpg",
+   "vimeo": "393381099"
+  },
+  {
+   "slug": "axis-mundi",
+   "cat": "shorts",
+   "title": "Axis Mundi",
+   "sub": "Screendance, honorable mention Sans Souci Festival 2021",
+   "credits": "",
+   "thumb": "img/t/axis-mundi.jpg",
+   "vimeo": "491683319"
+  },
+  {
+   "slug": "equilibrium",
+   "cat": "shorts",
+   "title": "Equilibrium",
+   "sub": "With the artist Manu Topic, National Geographic Short Film Showcase",
+   "credits": "Directed, edited and color graded by Patrick Foch. Director of photography: Benjamin Ziegler. Music: Yann Rouquet. Sound design and mix: Christophe Girod",
+   "thumb": "img/t/equilibrium.jpg",
+   "vimeo": "236908892"
+  },
+  {
+   "slug": "i-just-run",
+   "cat": "shorts",
+   "title": "I Just Run",
+   "sub": "With Vanessa Morales",
+   "credits": "Directed, edited and color graded by Patrick Foch. Director of photography: Benjamin Ziegler. Music: Yann Rouquet. Sound design and mix: Christophe Girod. Voice: Lou Van Dooren. Text: Charline and Patrick Foch",
+   "thumb": "img/t/i-just-run.jpg",
+   "vimeo": "194821022"
+  },
+  {
+   "slug": "sous-le-plus-beau-ciel-du-monde",
+   "cat": "shorts",
+   "title": "Sous le plus beau ciel du monde",
+   "sub": "Fubiz",
+   "credits": "",
+   "thumb": "img/t/sous-le-plus-beau-ciel-du-monde.jpg",
+   "vimeo": "258784019"
+  },
+  {
+   "slug": "heptathlon",
+   "cat": "shorts",
+   "title": "Heptathlon",
+   "sub": "",
+   "credits": "",
+   "thumb": "img/t/heptathlon.jpg",
+   "vimeo": "515292996"
+  },
+  {
+   "slug": "masterstroke",
+   "cat": "shorts",
+   "title": "Masterstroke",
+   "sub": "Sportel",
+   "credits": "",
+   "thumb": "img/t/masterstroke.jpg",
+   "vimeo": "750968975"
+  },
+  {
+   "slug": "annas-life",
+   "cat": "shorts",
+   "title": "Anna's Life",
+   "sub": "360° film, written and directed by Patrick Foch",
+   "credits": "",
+   "thumb": "img/t/annas-life.jpg",
+   "vimeo": "218127211"
+  },
+  {
+   "slug": "xv-pour-un-sommet",
+   "cat": "documentaries",
+   "title": "XV pour un sommet",
+   "sub": "France TV",
+   "credits": "",
+   "thumb": "img/t/xv-pour-un-sommet.jpg",
+   "vimeo": "821208832"
+  },
+  {
+   "slug": "les-4-saisons-du-pic-du-midi",
+   "cat": "documentaries",
+   "title": "Les 4 saisons du Pic du Midi",
+   "sub": "France TV",
+   "credits": "",
+   "thumb": "img/t/les-4-saisons-du-pic-du-midi.jpg",
+   "vimeo": "788231411"
+  },
+  {
+   "slug": "a-bout-de-souffle",
+   "cat": "documentaries",
+   "title": "À bout de souffle",
+   "sub": "France TV, with Vanessa Morales",
+   "credits": "",
+   "thumb": "img/t/a-bout-de-souffle.jpg",
+   "vimeo": "412365834"
+  },
+  {
+   "slug": "record-a-coeur",
+   "cat": "documentaries",
+   "title": "Record à cœur",
+   "sub": "France TV",
+   "credits": "",
+   "thumb": "img/t/record-a-coeur.jpg",
+   "vimeo": "374373805"
+  },
+  {
+   "slug": "loisel-et-tripp",
+   "cat": "documentaries",
+   "title": "Loisel et Tripp, traits complices",
+   "sub": "TV5 Monde",
+   "credits": "",
+   "thumb": "img/t/loisel-et-tripp.jpg",
+   "vimeo": "10875370"
+  },
+  {
+   "slug": "leonard-de-vinci",
+   "cat": "documentaries",
+   "title": "Le rêve inachevé de Léonard de Vinci",
+   "sub": "France TV",
+   "credits": "",
+   "thumb": "img/t/leonard-de-vinci.jpg",
+   "vimeo": "129414639"
+  },
+  {
+   "slug": "north-and-lights",
+   "cat": "documentaries",
+   "title": "North & Lights",
+   "sub": "",
+   "credits": "",
+   "thumb": "img/t/north-and-lights.jpg",
+   "vimeo": "285962111"
+  },
+  {
+   "slug": "saint-sernin",
+   "cat": "documentaries",
+   "title": "Saint-Sernin",
+   "sub": "",
+   "credits": "",
+   "thumb": "img/t/saint-sernin.jpg",
+   "vimeo": "412290338"
+  },
+  {
+   "slug": "airbus-immersive-tunnel",
+   "cat": "ads",
+   "section": "HIGHLIGHTS",
+   "title": "Airbus Immersive Tunnel",
+   "sub": "Le Bourget Airshow 2023, 360°",
+   "credits": "",
+   "thumb": "img/t/airbus-immersive-tunnel.jpg",
+   "vimeo": "914742196"
+  },
+  {
+   "slug": "a-derma-cutalgan",
+   "cat": "ads",
+   "section": "HIGHLIGHTS",
+   "title": "A-Derma Cutalgan",
+   "sub": "",
+   "credits": "",
+   "thumb": "img/t/a-derma-cutalgan.jpg",
+   "vimeo": "276051893"
+  },
+  {
+   "slug": "xp-detector-corporate",
+   "cat": "ads",
+   "section": "HIGHLIGHTS",
+   "title": "XP Detector",
+   "sub": "Corporate film",
+   "credits": "",
+   "thumb": "img/t/xp-detector-corporate.jpg",
+   "vimeo": "940843431"
+  },
+  {
+   "slug": "airbus-vivatech",
+   "cat": "ads",
+   "section": "HIGHLIGHTS",
+   "title": "Airbus Vivatech",
+   "sub": "Blended wing",
+   "credits": "",
+   "thumb": "img/t/airbus-vivatech.jpg",
+   "vimeo": "955822344"
+  },
+  {
+   "slug": "airbus-films-produits-2025",
+   "cat": "ads",
+   "section": "HIGHLIGHTS",
+   "title": "Airbus films produits 2025",
+   "sub": "",
+   "credits": "",
+   "thumb": "img/t/airbus-films-produits-2025.jpg",
+   "vimeo": "1133459825"
+  },
+  {
+   "slug": "demoreel-3d-2d",
+   "cat": "ads",
+   "section": "DEMOREELS",
+   "title": "Demoreel 3D / 2D",
+   "sub": "",
+   "credits": "",
+   "thumb": "img/t/demoreel-3d-2d.jpg",
+   "vimeo": "182366031"
+  },
+  {
+   "slug": "demoreel-comedie",
+   "cat": "ads",
+   "section": "DEMOREELS",
+   "title": "Demoreel comédie et fiction",
+   "sub": "",
+   "credits": "",
+   "thumb": "img/t/demoreel-comedie.jpg",
+   "vimeo": "178305420"
+  },
+  {
+   "slug": "demoreel-events",
+   "cat": "ads",
+   "section": "DEMOREELS",
+   "title": "Demoreel events",
+   "sub": "",
+   "credits": "",
+   "thumb": "img/t/demoreel-events.jpg",
+   "vimeo": "181497077"
+  },
+  {
+   "slug": "thales-alenia-space",
+   "cat": "ads",
+   "section": "VEHICLES",
+   "title": "Thales Alenia Space",
+   "sub": "",
+   "credits": "",
+   "thumb": "img/t/thales-alenia-space.jpg",
+   "vimeo": "37060805"
+  },
+  {
+   "slug": "gaussin",
+   "cat": "ads",
+   "section": "VEHICLES",
+   "title": "Gaussin",
+   "sub": "",
+   "credits": "",
+   "thumb": "img/t/gaussin.jpg",
+   "vimeo": "539726616"
+  },
+  {
+   "slug": "constellium",
+   "cat": "ads",
+   "section": "VEHICLES",
+   "title": "Constellium",
+   "sub": "",
+   "credits": "",
+   "thumb": "img/t/constellium.jpg",
+   "vimeo": "132303184"
+  },
+  {
+   "slug": "innovations-et-services",
+   "cat": "ads",
+   "section": "AIRCRAFTS",
+   "title": "Innovations et services",
+   "sub": "",
+   "credits": "",
+   "thumb": "img/t/innovations-et-services.jpg",
+   "vimeo": "68448353"
+  },
+  {
+   "slug": "brussels-airlines",
+   "cat": "ads",
+   "section": "AIRCRAFTS",
+   "title": "Brussels Airlines",
+   "sub": "",
+   "credits": "",
+   "thumb": "img/t/brussels-airlines.jpg",
+   "vimeo": "174327255"
+  },
+  {
+   "slug": "a320-airbus",
+   "cat": "ads",
+   "section": "AIRCRAFTS",
+   "title": "A320 Airbus",
+   "sub": "Marketing video",
+   "credits": "",
+   "thumb": "img/t/a320-airbus.jpg",
+   "vimeo": "155976780"
+  },
+  {
+   "slug": "f-secure-sense",
+   "cat": "ads",
+   "section": "VARIOUS",
+   "title": "F-Secure Sense",
+   "sub": "",
+   "credits": "",
+   "thumb": "img/t/f-secure-sense.jpg",
+   "vimeo": "151023797"
+  },
+  {
+   "slug": "xp-deus-ii",
+   "cat": "ads",
+   "section": "VARIOUS",
+   "title": "XP Deus II",
+   "sub": "",
+   "credits": "",
+   "thumb": "img/t/xp-deus-ii.jpg",
+   "vimeo": "940838629"
+  },
+  {
+   "slug": "airbus-corporate-jet",
+   "cat": "ads",
+   "section": "VARIOUS",
+   "title": "Airbus Corporate Jet",
+   "sub": "",
+   "credits": "",
+   "thumb": "img/t/airbus-corporate-jet.jpg",
+   "vimeo": "161776259"
+  },
+  {
+   "slug": "aura-aero",
+   "cat": "ads",
+   "section": "WEB-SERIES",
+   "title": "Aura Aero",
+   "sub": "",
+   "credits": "",
+   "thumb": "img/t/aura-aero.jpg",
+   "vimeo": "",
+   "episodes": [
+    {
+     "title": "Teaser",
+     "vimeo": "yt:u-dAy9fqNSA",
+     "thumb": "",
+     "duration": ""
+    },
+    {
+     "title": "Précédemment / previously",
+     "vimeo": "yt:kJP3C3Q0RiE",
+     "thumb": "",
+     "duration": ""
+    },
+    {
+     "title": "Conception 2.0 / Design 2.0",
+     "vimeo": "yt:nz_5niRGAH0",
+     "thumb": "",
+     "duration": ""
+    },
+    {
+     "title": "Notre moteur, l'innovation / Our driving force: innovation",
+     "vimeo": "yt:nCoM6wG294g",
+     "thumb": "",
+     "duration": ""
+    },
+    {
+     "title": "Augmentons la cadence / Let's ramp up production",
+     "vimeo": "yt:vpyvHawRumo",
+     "thumb": "",
+     "duration": ""
+    },
+    {
+     "title": "En piste ! / Ready to go",
+     "vimeo": "yt:6Z093RWfM-w",
+     "thumb": "",
+     "duration": ""
+    },
+    {
+     "title": "A la conquête des airs / Conquering the skies",
+     "vimeo": "yt:wDrnVtITSfk",
+     "thumb": "",
+     "duration": ""
+    },
+    {
+     "title": "Au coeur de l'aventure / At the heart of the adventure",
+     "vimeo": "yt:3nsmPEIXhmQ",
+     "thumb": "",
+     "duration": ""
+    },
+    {
+     "title": "Accélérons la décarbonation / Let's accelerate the decarbonization",
+     "vimeo": "yt:kp6G3t0feyk",
+     "thumb": "",
+     "duration": ""
+    }
+   ]
+  },
+  {
+   "slug": "airbus-portraits-rh",
+   "cat": "ads",
+   "section": "WEB-SERIES",
+   "title": "Airbus portraits RH",
+   "sub": "",
+   "credits": "",
+   "thumb": "img/t/airbus-portraits-rh.jpg",
+   "vimeo": "",
+   "episodes": [
+    {
+     "title": "",
+     "vimeo": "",
+     "thumb": "",
+     "duration": ""
+    },
+    {
+     "title": "",
+     "vimeo": "",
+     "thumb": "",
+     "duration": ""
+    },
+    {
+     "title": "",
+     "vimeo": "",
+     "thumb": "",
+     "duration": ""
+    }
+   ]
+  },
+  {
+   "slug": "a400m",
+   "cat": "ads",
+   "section": "WEB-SERIES",
+   "title": "A400M",
+   "sub": "Web series",
+   "credits": "",
+   "thumb": "img/t/a400m.jpg",
+   "vimeo": "",
+   "episodes": [
+    {
+     "title": "",
+     "vimeo": "",
+     "thumb": "",
+     "duration": ""
+    },
+    {
+     "title": "",
+     "vimeo": "",
+     "thumb": "",
+     "duration": ""
+    },
+    {
+     "title": "",
+     "vimeo": "",
+     "thumb": "",
+     "duration": ""
+    }
+   ]
+  }
+ ],
+ "galleries": [
+  {
+   "slug": "fashion",
+   "title": "FASHION",
+   "cover": "img/t/g-fashion.jpg",
+   "images": [
+    "img/g/fashion-1.jpg",
+    "img/g/fashion-2.jpg",
+    "img/g/fashion-3.jpg",
+    "img/g/fashion-4.jpg",
+    "img/g/fashion-5.jpg",
+    "img/g/fashion-6.jpg",
+    "img/g/fashion-7.jpg",
+    "img/g/fashion-8.jpg",
+    "img/g/fashion-9.jpg"
+   ]
+  },
+  {
+   "slug": "portraits",
+   "title": "PORTRAITS",
+   "cover": "img/t/g-portraits.jpg",
+   "images": []
+  },
+  {
+   "slug": "motion",
+   "title": "MOTION",
+   "cover": "",
+   "images": []
+  },
+  {
+   "slug": "flowers",
+   "title": "FLOWERS",
+   "cover": "",
+   "images": []
+  },
+  {
+   "slug": "zombies",
+   "title": "ZOMBIES",
+   "cover": "",
+   "images": []
+  },
+  {
+   "slug": "architecture",
+   "title": "ARCHITECTURE",
+   "cover": "",
+   "images": []
+  }
+ ],
+ "home": {
+  "portfolio": [
+   "osaka-2025",
+   "worldskills",
+   "c-comme-cinema",
+   "imagine-dragons",
+   "demo-ia-2026",
+   "airbus-paris-airshow-2025"
+  ]
+ },
+ "texts": {
+  "bio_en": "I am a videos and documentaries director. Most of all, I am a lover of storytelling through imagery. I strive to tell stories by leveraging all the specificities offered by the mediums and formats available to me. Thus, I take just as much pleasure in imagining content for an immersive tunnel or a VR application as I do for a documentary or a music video.",
+  "bio_fr": "Je suis réalisateur de films de commandes, de clips, de documentaires. Par-dessus tout, je suis passionné par l'image au service de la narration. J'aspire à raconter des histoires en tirant parti des spécificités offertes par les différents formats et médiums qui me sont proposés. Ainsi, je prends autant de plaisir à imaginer un contenu pour un tunnel immersif, un dispositif VR qu'à réaliser un documentaire ou un clip vidéo."
+ }
+}
