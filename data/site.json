@@ -160,6 +160,15 @@
    "vimeo": "218127211"
   },
   {
+   "title": "Tony Moggio, à bout de bras",
+   "sub": "",
+   "credits": "",
+   "vimeo": "1248434744",
+   "cat": "documentaries",
+   "thumb": "img/t/tony-moggio-a-bout-de-bras-mxk8v9x2.jpg",
+   "slug": "tony-moggio-a-bout-de-bras"
+  },
+  {
    "slug": "xv-pour-un-sommet",
    "cat": "documentaries",
    "title": "XV pour un sommet",
@@ -602,5 +611,5 @@
   "bio_en": "I am a videos and documentaries director. Most of all, I am a lover of storytelling through imagery. I strive to tell stories by leveraging all the specificities offered by the mediums and formats available to me. Thus, I take just as much pleasure in imagining content for an immersive tunnel or a VR application as I do for a documentary or a music video.",
   "bio_fr": "Je suis réalisateur de films de commandes, de clips, de documentaires. Par-dessus tout, je suis passionné par l'image au service de la narration. J'aspire à raconter des histoires en tirant parti des spécificités offertes par les différents formats et médiums qui me sont proposés. Ainsi, je prends autant de plaisir à imaginer un contenu pour un tunnel immersif, un dispositif VR qu'à réaliser un documentaire ou un clip vidéo."
  },
- "updated": "2026-12-12T09:29:35.973Z"
+ "updated": "2026-12-12T10:00:46.838Z"
 }
