@@ -48,7 +48,7 @@ const footer = `
   </div>
   <div><h3>FOLLOW ME</h3><div class="ig"><a href="https://www.instagram.com/patfoch_ia/"><img src="img/ig1.jpg" alt="Image IA, danseuse en rouge" loading="lazy"></a><a href="https://www.instagram.com/patfoch_ia/"><img src="img/ig2.jpg" alt="Image IA, danseuse en blanc" loading="lazy"></a><a href="https://www.instagram.com/patfoch_ia/"><img src="img/ig3.jpg" alt="Image IA, portrait" loading="lazy"></a></div></div>
  </div>
- <p class="copy">© Patrick Foch, 2026</p>
+ <p class="copy">© Patrick Foch, 2026 · <a href="mentions-legales.html">Mentions légales</a></p>
 </footer>`;
 
 document.getElementById('hd').outerHTML = header;

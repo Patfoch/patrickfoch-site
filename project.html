@@ -75,8 +75,8 @@ const route=()=>{const h=decodeURIComponent(location.hash.slice(1));
 const playerHTML=(ref,thumb,title)=>{
   const yt=ref&&ref.startsWith('yt:'),id=yt?ref.slice(3):ref,name=yt?'YouTube':'Vimeo';
   if(ref&&window.PREVIEW)return (thumb?`<img src="${esc(thumb)}" alt="">`:'')+`<a class="play" href="${yt?'https://youtu.be/':'https://vimeo.com/'}${encodeURIComponent(id)}" target="_blank" rel="noopener" aria-label="Lire sur ${name}">${playIcon}</a><div class="msg on">Maquette : la vidéo s'ouvre sur ${name}. Sur le vrai site, elle se lit ici.</div>`;
-  if(yt)return `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?rel=0&modestbranding=1" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen title="${esc(title)}"></iframe>`;
-  if(ref)return `<iframe src="https://player.vimeo.com/video/${encodeURIComponent(id)}?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="${esc(title)}"></iframe>`;
+  if(yt)return `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?rel=0&modestbranding=1&autoplay=1&playsinline=1" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen title="${esc(title)}"></iframe>`;
+  if(ref)return `<iframe src="https://player.vimeo.com/video/${encodeURIComponent(id)}?title=0&byline=0&portrait=0&dnt=1&autoplay=1&playsinline=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="${esc(title)}"></iframe>`;
   return (thumb?`<img src="${esc(thumb)}" alt="">`:'')+`<button class="play" aria-label="Lire la vidéo">${playIcon}</button><div class="msg" role="status">Lien vidéo à ajouter dans le back office.</div>`;
 };
 const render=()=>{
