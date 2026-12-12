@@ -61,8 +61,13 @@ n.addEventListener('click', e => { if (e.target.closest('a') && !e.target.closes
 window.PREVIEW = false; // site réel : les vidéos se lisent dans la page
 // helpers shared by page scripts
 window.esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-window.loadSite = () => { let d = null; try { d = JSON.parse(localStorage.getItem('pf-draft-v1') || 'null'); } catch (e) {}
-  return fetch('data/site.json').then(r => r.json()).then(base => d && d.D ? fillVimeo(d.D, base) : base); };
+const readDraft = () => new Promise(res => { try { const r = indexedDB.open('pf-admin', 1);
+  r.onupgradeneeded = () => r.result.createObjectStore('kv');
+  r.onsuccess = () => { try { const q = r.result.transaction('kv').objectStore('kv').get('pf-draft-v1'); q.onsuccess = () => res(q.result || null); q.onerror = () => res(null); } catch (e) { res(null); } };
+  r.onerror = () => res(null); } catch (e) { res(null); } })
+  .then(d => { if (d) return d; try { return JSON.parse(localStorage.getItem('pf-draft-v1') || 'null'); } catch (e) { return null; } });
+window.loadSite = () => Promise.all([readDraft(), fetch('data/site.json', { cache: 'no-cache' }).then(r => r.json())])
+  .then(([d, base]) => d && d.D ? fillVimeo(d.D, base) : base);
 // a saved draft keeps its own edits, but picks up Vimeo links added to the base data since
 window.fillVimeo = (draft, base) => { const b = Object.fromEntries(base.projects.map(p => [p.slug, p]));
   draft.projects.forEach(p => { const q = b[p.slug]; if (!q) return; if (!p.vimeo && q.vimeo) p.vimeo = q.vimeo; if (!p.episodes && q.episodes) p.episodes = q.episodes; }); return draft; };
