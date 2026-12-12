@@ -478,20 +478,26 @@
    "vimeo": "",
    "episodes": [
     {
-     "title": "",
-     "vimeo": "",
+     "title": "Teaser de la série",
+     "vimeo": "68448060",
      "thumb": "",
      "duration": ""
     },
     {
-     "title": "",
-     "vimeo": "",
+     "title": "Marco",
+     "vimeo": "69450991",
      "thumb": "",
      "duration": ""
     },
     {
-     "title": "",
-     "vimeo": "",
+     "title": "Netra",
+     "vimeo": "69029814",
+     "thumb": "",
+     "duration": ""
+    },
+    {
+     "title": "Shailendra",
+     "vimeo": "69015024",
      "thumb": "",
      "duration": ""
     }
@@ -508,20 +514,26 @@
    "vimeo": "",
    "episodes": [
     {
-     "title": "",
-     "vimeo": "",
+     "title": "Vol patrouille",
+     "vimeo": "50354449",
      "thumb": "",
      "duration": ""
     },
     {
-     "title": "",
-     "vimeo": "",
+     "title": "Aerial delivery tests",
+     "vimeo": "34343109",
      "thumb": "",
      "duration": ""
     },
     {
-     "title": "",
-     "vimeo": "",
+     "title": "Cold weather tests",
+     "vimeo": "32792740",
+     "thumb": "",
+     "duration": ""
+    },
+    {
+     "title": "Water ingestion tests",
+     "vimeo": "32043512",
      "thumb": "",
      "duration": ""
     }
@@ -590,5 +602,5 @@
   "bio_en": "I am a videos and documentaries director. Most of all, I am a lover of storytelling through imagery. I strive to tell stories by leveraging all the specificities offered by the mediums and formats available to me. Thus, I take just as much pleasure in imagining content for an immersive tunnel or a VR application as I do for a documentary or a music video.",
   "bio_fr": "Je suis réalisateur de films de commandes, de clips, de documentaires. Par-dessus tout, je suis passionné par l'image au service de la narration. J'aspire à raconter des histoires en tirant parti des spécificités offertes par les différents formats et médiums qui me sont proposés. Ainsi, je prends autant de plaisir à imaginer un contenu pour un tunnel immersif, un dispositif VR qu'à réaliser un documentaire ou un clip vidéo."
  },
- "updated": "2026-12-12T08:17:44.635Z"
+ "updated": "2026-12-12T09:00:20.734Z"
 }
