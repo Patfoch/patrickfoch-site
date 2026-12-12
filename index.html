@@ -155,7 +155,7 @@ const heroVideo=ref=>{
   const fit=()=>{const W=box.clientWidth,H=box.clientHeight,w=Math.max(W,H*r);f.style.width=Math.ceil(w)+2+'px';f.style.height=Math.ceil(w/r)+2+'px'};
   new ResizeObserver(fit).observe(box);fit();
   vimeoSize(id,h).then(v=>{if(v){r=v.w/v.h;fit()}});
-  f.src=`https://player.vimeo.com/video/${encodeURIComponent(id)}?${h?'h='+encodeURIComponent(h)+'&':''}background=1&autoplay=1&loop=1&muted=1&dnt=1`;
+  f.src=`https://player.vimeo.com/video/${encodeURIComponent(id)}?${h?'h='+encodeURIComponent(h)+'&':''}background=1&autoplay=1&loop=1&muted=1&dnt=1&transparent=0`;
   f.hidden=false;f.addEventListener('load',()=>setTimeout(()=>{f.classList.add('on');box.classList.add('vid')},900));
 };
 loadSite().then(d=>{

@@ -60,10 +60,10 @@ n.addEventListener('click', e => { if (e.target.closest('a') && !e.target.closes
 
 window.PREVIEW = false; // site réel : les vidéos se lisent dans la page
 // real proportions of a Vimeo video, read from Vimeo's public oEmbed service (cached for the visit)
-window.vimeoSize = (id, h) => { const k = 'vs:' + id; try { const c = sessionStorage.getItem(k); if (c) return Promise.resolve(JSON.parse(c)); } catch (e) {}
+window.vimeoSize = (id, h) => { const k = 'vs2:' + id; try { const c = sessionStorage.getItem(k); if (c) return Promise.resolve(JSON.parse(c)); } catch (e) {}
   const url = 'https://vimeo.com/' + encodeURIComponent(id) + (h ? '/' + encodeURIComponent(h) : '');
-  return fetch('https://vimeo.com/api/oembed.json?url=' + encodeURIComponent(url)).then(r => r.ok ? r.json() : null)
-    .then(o => { const s = o && o.width && o.height ? { w: o.width, h: o.height } : null; if (s) try { sessionStorage.setItem(k, JSON.stringify(s)); } catch (e) {} return s; })
+  return fetch('https://vimeo.com/api/oembed.json?width=1920&url=' + encodeURIComponent(url)).then(r => r.ok ? r.json() : null)
+    .then(o => { let s = o && o.width && o.height ? { w: o.width, h: o.height } : null; if (s && Math.abs(s.w / s.h - 16 / 9) < 0.02) s = { w: 16, h: 9 }; if (s) try { sessionStorage.setItem(k, JSON.stringify(s)); } catch (e) {} return s; })
     .catch(() => null); };
 // helpers shared by page scripts
 window.esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
