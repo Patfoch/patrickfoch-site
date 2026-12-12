@@ -364,12 +364,50 @@ const md=$('#md');let mdBack;
 const closeMd=()=>{md.classList.remove('on');mdBack?.focus()};
 const confirmMd=(title,text,okLabel,ok)=>{mdBack=document.activeElement;$('#mdb').innerHTML=`<h3>${esc(title)}</h3><p>${esc(text)}</p><div class="ft"><button class="btn" id="m-no">Annuler</button><button class="btn dang" id="m-ok">${esc(okLabel)}</button></div>`;md.classList.add('on');$('#m-no').focus();$('#m-no').onclick=closeMd;$('#m-ok').onclick=()=>{closeMd();ok()}};
 md.addEventListener('click',e=>{if(e.target===md)closeMd()});
-$('#pub').addEventListener('click',()=>{mdBack=$('#pub');
- $('#mdb').innerHTML=`<h3>Publier ${saved.length} modification${saved.length>1?'s':''}</h3><ul>${saved.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>
- <p>Dans la version finale, ce bouton enregistre vos changements et le site en ligne se met à jour tout seul en une à deux minutes.</p><p style="color:var(--mut);font-size:14px">Ici, c'est une maquette : rien n'est envoyé sur le site en ligne.</p>
- <p style="color:var(--mut);font-size:14px">En attendant, vos modifications sont gardées dans ce navigateur, et vous pouvez les copier pour me les envoyer.</p><div class="ft"><button class="btn" id="m-no">Fermer</button><button class="btn pri" id="m-ok">Copier mes modifications</button></div>`;
- md.classList.add('on');$('#m-ok').focus();$('#m-no').onclick=closeMd;$('#m-ok').onclick=()=>{const txt=JSON.stringify(D,null,1);const done=()=>{closeMd();toast('Copié : collez-le dans la conversation avec Claude')};
- (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(done).catch(()=>{$('#mdb').innerHTML=`<h3>Copiez ce texte</h3><p style="font-size:14px;color:var(--mut)">La copie automatique est bloquée ici : sélectionnez tout et copiez.</p><textarea style="width:100%;height:220px;background:#0b0b0b;border:1px solid #333;border-radius:8px;font:12px monospace;color:#ddd" readonly>${esc(txt)}</textarea><div class="ft"><button class="btn" id="m-no">Fermer</button></div>`;$('#m-no').onclick=closeMd;$('#mdb textarea').select()})}});
+// ---------- real publishing to GitHub (repo Patfoch/patrickfoch-site, branch main)
+const GH={owner:'Patfoch',repo:'patrickfoch-site',branch:'main'},TKEY='pf-gh-token',PUBKEY='pf-published';
+const getTok=()=>{try{return localStorage.getItem(TKEY)||''}catch(e){return ''}};
+const gh=async(path,opt={})=>{const r=await fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}${path}`,{...opt,headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+getTok(),'Content-Type':'application/json'}});
+ if(!r.ok){const e=new Error('GitHub '+r.status);e.status=r.status;throw e}return r.json()};
+const copyFallback=()=>{const txt=JSON.stringify(D,null,1);$('#mdb').innerHTML=`<h3>Copie de secours</h3><p style="font-size:14px;color:var(--mut)">Sélectionnez tout et copiez, puis collez-le dans la conversation avec Claude.</p><textarea style="width:100%;height:220px;background:#0b0b0b;border:1px solid #333;border-radius:8px;font:12px monospace;color:#ddd" readonly>${esc(txt)}</textarea><div class="ft"><button class="btn" id="m-no">Fermer</button></div>`;$('#m-no').onclick=closeMd;$('#mdb textarea').select()};
+const tokenForm=(msg='')=>{mdBack=$('#pub');
+ $('#mdb').innerHTML=`<h3>Connexion à GitHub</h3>${msg?`<p style="color:var(--red)">${esc(msg)}</p>`:''}<p>Pour publier, le back office a besoin d'une clé d'accès GitHub, à saisir une seule fois sur cet appareil.</p>
+ <div class="f"><label for="tk">Clé d'accès (commence par github_pat_)</label><input type="text" id="tk" autocomplete="off" spellcheck="false" style="width:100%;min-height:44px;padding:9px 12px;border:1px solid #333;border-radius:8px;background:#0b0b0b;font-size:16px"></div>
+ <p style="color:var(--mut);font-size:13px">Elle reste enregistrée dans ce navigateur uniquement. Elle ne donne accès qu'au dépôt du site.</p>
+ <div class="ft"><button class="btn" id="m-cp">Copie de secours</button><button class="btn" id="m-no">Annuler</button><button class="btn pri" id="m-ok">Enregistrer</button></div>`;
+ md.classList.add('on');$('#tk').focus();$('#m-no').onclick=closeMd;$('#m-cp').onclick=copyFallback;
+ $('#m-ok').onclick=async()=>{const t=$('#tk').value.trim();if(!t)return $('#tk').focus();try{localStorage.setItem(TKEY,t)}catch(e){}
+  try{await gh('');closeMd();toast('Connexion GitHub réussie');publishMd()}catch(e){try{localStorage.removeItem(TKEY)}catch(_){}tokenForm(e.status===401||e.status===404?'Clé refusée ou sans accès au dépôt patrickfoch-site.':'GitHub ne répond pas, réessayez.')}}};
+const b64=s=>btoa(unescape(encodeURIComponent(s)));
+const doPublish=async()=>{
+ const st=$('#mdb');const step=t=>{st.querySelector('.st').textContent=t};
+ st.innerHTML='<h3>Publication en cours…</h3><p class="st" role="status">Préparation</p>';$('#md').classList.add('on');
+ const out=JSON.parse(JSON.stringify(D)),files=[],stamp=Date.now().toString(36);let n=0;
+ const take=(src,path)=>{if(!src||!src.startsWith('data:'))return src;const p=path.replace(/\.jpg$/,'-'+stamp+'.jpg');files.push({path:p,content:src.split(',')[1],enc:'base64'});return p};
+ out.projects.forEach(p=>{p.thumb=take(p.thumb,`img/t/${p.slug}.jpg`);(p.episodes||[]).forEach((e,i)=>e.thumb=take(e.thumb,`img/t/${p.slug}-ep${i+1}.jpg`))});
+ out.galleries.forEach(g=>{g.cover=take(g.cover,`img/t/g-${g.slug}.jpg`);g.images=g.images.map((s,i)=>take(s,`img/g/${g.slug}-${i+1}.jpg`))});
+ out.updated=new Date().toISOString();
+ files.push({path:'data/site.json',content:JSON.stringify(out,null,1),enc:'utf-8'});
+ try{
+  step('Lecture de la version en ligne');
+  const ref=await gh(`/git/ref/heads/${GH.branch}`),base=await gh(`/git/commits/${ref.object.sha}`);
+  const tree=[];for(const f of files){step(`Envoi des fichiers (${++n}/${files.length})`);
+   const bl=await gh('/git/blobs',{method:'POST',body:JSON.stringify({content:f.content,encoding:f.enc})});tree.push({path:f.path,mode:'100644',type:'blob',sha:bl.sha})}
+  step('Enregistrement');
+  const t=await gh('/git/trees',{method:'POST',body:JSON.stringify({base_tree:base.tree.sha,tree})});
+  const c=await gh('/git/commits',{method:'POST',body:JSON.stringify({message:`Back office : ${saved.length} modification${saved.length>1?'s':''}\n\n`+saved.map(x=>'- '+x).join('\n'),tree:t.sha,parents:[ref.object.sha]})});
+  await gh(`/git/refs/heads/${GH.branch}`,{method:'PATCH',body:JSON.stringify({sha:c.sha})});
+  D=out;saved=[];pending=[];try{localStorage.removeItem(KEY);localStorage.removeItem(RKEY);localStorage.setItem(PUBKEY,JSON.stringify(out))}catch(e){}
+  setCnt();document.querySelector('.draft')?.remove();render();
+  st.innerHTML=`<h3>Publié ✓</h3><p>Vos modifications sont enregistrées. Le site en ligne sera à jour dans une à deux minutes.</p><div class="ft"><a class="btn" href="index.html">Voir le site</a><button class="btn pri" id="m-no">Fermer</button></div>`;$('#m-no').onclick=closeMd;
+ }catch(e){
+  if(e.status===401){tokenForm('La clé GitHub a expiré ou a été révoquée.');return}
+  st.innerHTML=`<h3>La publication n'a pas abouti</h3><p>Rien n'a été modifié sur le site, et vos changements sont toujours sauvegardés ici. Vérifiez votre connexion puis réessayez.</p><p style="color:var(--mut);font-size:13px">Détail : ${esc(e.message)}</p><div class="ft"><button class="btn" id="m-cp">Copie de secours</button><button class="btn pri" id="m-no">Fermer</button></div>`;$('#m-no').onclick=closeMd;$('#m-cp').onclick=copyFallback}
+};
+const publishMd=()=>{mdBack=$('#pub');
+ $('#mdb').innerHTML=`<h3>Publier ${saved.length} modification${saved.length>1?'s':''}</h3><ul>${saved.map(c=>`<li>${esc(c)}</li>`).join('')}</ul><p>Le site en ligne sera mis à jour dans une à deux minutes.</p><div class="ft"><button class="btn" id="m-no">Annuler</button><button class="btn pri" id="m-ok">Publier en ligne</button></div>`;
+ md.classList.add('on');$('#m-ok').focus();$('#m-no').onclick=closeMd;$('#m-ok').onclick=doPublish};
+$('#pub').addEventListener('click',()=>{if(!getTok())return tokenForm();publishMd()});
 const banner=html=>{document.querySelector('.draft')?.remove();const b=document.createElement('div');b.className='draft';b.innerHTML=html;document.querySelector('.top').after(b);return b};
 const when=at=>{const d=new Date(at);return d.toLocaleDateString('fr-FR')+' à '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})};
 $('#sav').addEventListener('click',()=>{if(saveAll()!==false)document.querySelector('.draft.rec')?.remove()});
@@ -378,7 +416,8 @@ $('#see').addEventListener('click',e=>{if(!pending.length)return;e.preventDefaul
  $('#mdb').innerHTML=`<h3>${pending.length} modification${pending.length>1?'s':''} non sauvegardée${pending.length>1?'s':''}</h3><p>Le site affiche la dernière version sauvegardée. Sauvegarder maintenant pour voir vos changements ?</p><div class="ft"><button class="btn" id="m-no">Annuler</button><a class="btn" href="index.html">Voir sans sauvegarder</a><button class="btn pri" id="m-ok">Sauvegarder et voir</button></div>`;
  md.classList.add('on');$('#m-ok').focus();$('#m-no').onclick=closeMd;$('#m-ok').onclick=()=>{if(saveAll()!==false)location.href='index.html'}});
 addEventListener('beforeunload',e=>{if(pending.length){e.preventDefault();e.returnValue=''}});
-fetch('data/site.json').then(r=>r.json()).then(d=>{
+fetch('data/site.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
+ try{const pub=JSON.parse(localStorage.getItem(PUBKEY)||'null');if(pub&&pub.updated&&(!d.updated||pub.updated>d.updated))d=pub;else localStorage.removeItem(PUBKEY)}catch(e){}
  const get=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
  const dr=get(KEY),rc=get(RKEY);
  const fill=x=>{const b=Object.fromEntries(d.projects.map(p=>[p.slug,p]));x.projects.forEach(p=>{const q=b[p.slug];if(!q)return;if(!p.vimeo&&q.vimeo)p.vimeo=q.vimeo;if(!p.episodes&&q.episodes)p.episodes=q.episodes.map(e=>({...e}))});return x};
